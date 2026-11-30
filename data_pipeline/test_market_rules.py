@@ -85,6 +85,95 @@ def test_v2_breadth_history_and_leaders():
     assert "Điều kiện thất bại" in out["scenario_markdown"]
 
 
+# ── v3 ─────────────────────────────────────────────────────────────
+def _dates(n):
+    return [f"2026-10-{i + 1:02d}" for i in range(n)]
+
+
+def test_v3_momentum_weakening_bear_divergence():
+    s = snap()
+    # giá lên đỉnh mới ở 3 phiên cuối nhưng RSI thấp hơn đỉnh trước
+    s.update(close_hist=[100, 101, 103, 105, 104, 102, 101, 102, 103, 104, 106],
+             rsi14_hist=[60, 63, 68, 72, 70, 64, 60, 61, 63, 64, 65],
+             macd_hist=[1.0, 0.8, 0.6, 0.4, 0.2], roc10_prev5=5)
+    m = mr.momentum_check(s, 1)
+    assert m["rsi_div"] == "bear" and m["state"] == "Suy yếu"
+    v = mr.build_verdict(s)
+    assert any("suy yếu" in x["fact"] for x in v["risks"])
+
+
+def test_v3_breadth_confirmation():
+    s = snap()
+    s.update(breadth_ext={"total": 400, "pct_above_ma20": 72, "pct_above_ma50": 60, "pct_above_ma200": 50,
+                          "new_high": 10, "new_low": 2},
+             ad_history=[{"advance": 300, "decline": 100, "net": 200, "date": d} for d in _dates(10)])
+    v = mr.build_verdict(s)
+    assert v["trend"]["confirm"]["confirm"] == "Có" and v["trend"]["prob"] in ("Cao", "Trung bình")
+    s["breadth_ext"]["pct_above_ma20"] = 35  # chỉ số tăng nhưng phần lớn cổ phiếu dưới MA20
+    v = mr.build_verdict(s)
+    assert v["trend"]["confirm"]["confirm"] == "Không"
+    assert v["allocation"]["pct"] < mr.CONFIG["alloc_base"][v["action"]]
+
+
+def test_v3_reversal_top_confirmed_downgrades():
+    s = snap()
+    s.update(breadth_ext={"total": 400, "pct_above_ma20": 84, "pct_above_ma50": 70, "pct_above_ma200": 60,
+                          "new_high": 20, "new_low": 1},
+             candles=[{"name": "Bearish Engulfing", "type": "bearish"}])
+    v = mr.build_verdict(s)
+    assert v["reversal"]["kind"] == "top" and v["reversal"]["status"] == "Xác nhận"
+    assert v["action"] == "Nắm giữ"  # Tăng tỷ trọng hạ một bậc
+    s["candles"] = []
+    v = mr.build_verdict(s)
+    assert v["reversal"]["status"] == "Cảnh báo sớm" and v["action"] == "Tăng tỷ trọng"
+
+
+def test_v3_reversal_bottom_ad_divergence():
+    s = snap(ma=(102, 103, 105, 107, 110), tas=-50, cmf=-0.1, roc=(-3, -5), n_up=5, n_down=20, smc_trend=-1)
+    d = _dates(10)
+    idx = [110, 108, 106, 104, 103, 104, 105, 102, 101, 100]  # chỉ số xuống đáy mới ở 3 phiên cuối
+    cum = [0, -50, -100, -150, -200, -180, -150, -140, -130, -120]  # A/D tích lũy không còn tạo đáy mới
+    s.update(close_by_date=dict(zip(d, idx)),
+             ad_history=[{"date": x, "advance": 100, "decline": 200, "net": -100, "cumulative": c}
+                         for x, c in zip(d, cum)],
+             breadth_ext={"total": 400, "pct_above_ma20": 12, "pct_above_ma50": 15, "pct_above_ma200": 20,
+                          "new_high": 1, "new_low": 50})
+    v = mr.build_verdict(s)
+    r = v["reversal"]
+    assert r["kind"] == "bottom" and r["status"] == "Xác nhận" and "ra bớt hàng" in r["action"]
+    assert v["action"] == "Đứng ngoài"  # tín hiệu đáy không nâng hành động
+
+
+def test_v3_rrg_quadrants_and_picks():
+    n = 60
+    d = _dates(31) + [f"2026-11-{i + 1:02d}" for i in range(n - 31)]
+    market = [100.0] * n
+    up = [100 * 1.004 ** i for i in range(n)]                     # mạnh dần đều → Dẫn dắt
+    turn = [100 * 0.995 ** i if i < 56 else 100 * 0.995 ** 56 * 1.004 ** (i - 56) for i in range(n)]  # vừa quay lên
+    down = [100 * 0.996 ** i for i in range(n)]                    # yếu dần đều → Tụt hậu
+    s = snap()
+    s.update(symbol="TEST", sector_series={"dates": d, "market": market,
+                                           "sectors": {"Mạnh": up, "Quay đầu": turn, "Yếu": down}},
+             raw_stocks={"AAA": {"sector": "Quay đầu", "is_above_sma20": True, "swing_trend": "BUY", "ret_20d": 8},
+                         "BBB": {"sector": "Quay đầu", "is_above_sma20": False, "swing_trend": "BUY", "ret_20d": 9},
+                         "CCC": {"sector": "Mạnh", "is_above_sma20": True, "swing_trend": "BUY", "ret_20d": 5}})
+    rrg = {r["sector"]: r for r in mr.rrg_analysis(s)}
+    assert rrg["Quay đầu"]["quadrant"] == "Improving"
+    assert rrg["Yếu"]["quadrant"] in ("Lagging", "Improving") and rrg["Yếu"]["rs_ratio"] < 100
+    out = mr.build_commentary(s)
+    v = out["_v"]
+    assert v["rrg"][0]["sector"] == "Quay đầu"  # nhóm Cải thiện xếp đầu
+    assert [x["ticker"] for x in v["picks"][0]["stocks"]] == ["AAA"]
+    assert "Tỷ trọng cổ phiếu gợi ý" in out["general_markdown"]
+
+
+def test_v3_build_sector_series():
+    d = _dates(31) + ["2026-11-01", "2026-11-02"]
+    cbs = {s: {x: 10 + i * k for i, x in enumerate(d)} for s, k in (("A", 0.1), ("B", 0.2), ("C", 0.1), ("D", -0.05))}
+    out = mr.build_sector_series(cbs, {"A": "X", "B": "X", "C": "X", "D": "Khác"})
+    assert list(out["sectors"]) == ["X"] and len(out["dates"]) == 33 and out["sectors"]["X"][-1] > 100
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

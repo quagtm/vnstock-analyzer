@@ -1746,6 +1746,7 @@ def compute_bigbeluga_smc(df, symbol="", mslen=5, oblast=5, fvg_num=5, swing_lim
 
 
 _SNAPS = {}  # dữ liệu đầu vào bộ rule theo từng chỉ số, dùng lại ở bước refresh_commentary
+BREADTH_EXTRA = {}  # rules v3: ma20_history, sector_series (điền ở enrich_raw_stocks_with_breadth)
 
 
 def _ma_values_at(df, pos):
@@ -1827,6 +1828,9 @@ def refresh_commentary(all_data, raw_stocks, ad_history, price_boards):
             snap['vn30_breadth'] = vn30_breadth
             snap['leaders'] = leaders
             snap['market_index_hist'] = _SNAPS.get('VNINDEX', {}).get('close_hist')
+            snap['ma20_history'] = BREADTH_EXTRA.get('ma20_history') if sym == 'VNINDEX' else None
+            snap['sector_series'] = BREADTH_EXTRA.get('sector_series')
+            snap['raw_stocks'] = raw_stocks
             c = market_rules.build_commentary(snap, market_stats_md=snap['market_stats_md'],
                                               breadth_md=snap['breadth_md'],
                                               volatility_value=snap['volatility_value'])
@@ -2037,6 +2041,12 @@ def process_symbol(symbol, index_board=None, ma_breadth=None):
             'market_stats_md': top_movers_str if breadth_nums else "",
             'breadth_md': "\n\n".join(filter(None, [market_breadth_str, ma_breadth_str])),
             'volatility_value': volatility_value,
+            # bổ sung v3: suy yếu động lượng, nến đảo chiều, căn ngày cho phân kỳ A/D và RRG
+            'candles': detect_candle_patterns(df),
+            'rsi14_hist': [safe_float(x) for x in df['rsi14'].tail(21).tolist()],
+            'macd_hist': [safe_float(x) for x in df['macd_diff'].tail(5).tolist()] if 'macd_diff' in df.columns else [],
+            'roc10_prev5': safe_float(df['roc10'].iloc[-6]) if len(df) > 6 else None,
+            'close_by_date': {str(t)[:10]: float(c) for t, c in zip(df['time'].tail(80), close_series.tail(80))},
         }
         _SNAPS[symbol] = snap
         commentary = market_rules.build_commentary(
@@ -2117,6 +2127,10 @@ def enrich_raw_stocks_with_breadth(raw_stocks):
     # Per-date advance/decline tracking for A/D line
     date_advance = defaultdict(int)
     date_decline = defaultdict(int)
+    # rules v3: lịch sử % mã trên MA20 và giá đóng cửa theo ngày (dựng chỉ số ngành cho RRG)
+    date_above20 = defaultdict(int)
+    date_total20 = defaultdict(int)
+    close_by_sym = {}
     
     with concurrent.futures.ThreadPoolExecutor(max_workers=20) as executor:
         futures = {executor.submit(fetch_historical_vndirect, sym, start_ts, end_ts): sym for sym in symbols}
@@ -2158,6 +2172,17 @@ def enrich_raw_stocks_with_breadth(raw_stocks):
                 
                 # Cập nhật vào raw_stocks
                 raw_stocks[sym]['is_above_sma20'] = bool(cur_close > sma20)
+                if len(closes) >= 21 and closes.iloc[-21] > 0:
+                    raw_stocks[sym]['ret_20d'] = round(float(cur_close / closes.iloc[-21] * 100 - 100), 2)
+                if len(timestamps) == len(closes) and len(closes) >= 40:
+                    _dates = [datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).strftime('%Y-%m-%d')
+                              for ts in timestamps]
+                    _sma20_s = closes.rolling(window=20).mean()
+                    for _d, _c, _m in list(zip(_dates, closes, _sma20_s))[-55:]:
+                        if pd.notna(_m):
+                            date_total20[_d] += 1
+                            date_above20[_d] += int(_c > _m)
+                    close_by_sym[sym] = dict(zip(_dates[-80:], [float(x) for x in closes.iloc[-80:]]))
                 raw_stocks[sym]['is_above_sma50'] = is_above_sma50
                 raw_stocks[sym]['is_above_sma200'] = is_above_sma200
                 raw_stocks[sym]['is_uptrend'] = is_uptrend
@@ -2315,6 +2340,15 @@ def enrich_raw_stocks_with_breadth(raw_stocks):
         'total': len(raw_stocks)
     }
     
+    # rules v3: lịch sử % mã trên MA20 (50 phiên) và chỉ số ngành cho RRG
+    ma20_dates = sorted(date_total20.keys())[-50:]
+    BREADTH_EXTRA['ma20_history'] = [
+        {'date': d, 'pct': round(date_above20[d] / date_total20[d] * 100, 1)}
+        for d in ma20_dates if date_total20[d] >= max(20, 0.5 * len(close_by_sym))
+    ]
+    BREADTH_EXTRA['sector_series'] = market_rules.build_sector_series(
+        close_by_sym, {s: raw_stocks[s].get('sector') for s in close_by_sym})
+
     print(f"[SWING] Signals today: {len(buy_signals)} BUY | {len(sell_signals)} SELL | {swing_signals['uptrend_count']}/{len(raw_stocks)} in Uptrend")
     print(f"[BREADTH] A/D Line: {len(ad_history)} phiên computed")
     return raw_stocks, ad_history, swing_signals

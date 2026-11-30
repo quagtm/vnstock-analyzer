@@ -10,10 +10,15 @@ Nguyên tắc:
   4. Một kết luận (verdict) dùng lại nguyên văn ở mọi tab.
   5. Mốc giá dùng chung một nguồn: vùng S/R gần nhất và mốc CHoCH của SMC.
 
+  6. (v3) Khung quyết định: I. trend có xác nhận không (giá, động lượng, nến đảo chiều,
+     độ rộng kiểm chứng), II. điểm đảo chiều (% mã trên MA20 ≥80 / ≤20 là cảnh báo sớm,
+     nến đảo chiều hoặc phân kỳ A/D là xác nhận; đỉnh xác nhận trong xu hướng tăng hạ hành
+     động 1 bậc), III. dòng tiền ngành theo RRG để chọn cổ phiếu, IV. tỷ trọng gợi ý.
+
 Mọi ngưỡng nằm trong CONFIG để chỉnh mà không phải sửa logic.
 """
 
-RULES_VERSION = "rules v2"
+RULES_VERSION = "rules v3"
 
 CONFIG = {
     # Động lượng
@@ -47,6 +52,19 @@ CONFIG = {
     "internal_short_pct": 70, "internal_mid_pct": 50,
     # v2 — nhóm dẫn dắt: chênh lệch % 20 phiên tối thiểu để gọi là dẫn dắt
     "leader_gap": 1.5,
+    # v3 — điểm đảo chiều: % mã trên MA20 ở vùng cực
+    "ma20_hot": 80, "ma20_cold": 20,
+    # v3 — phân kỳ: so 3 phiên gần nhất với 7 phiên trước đó; chênh RSI tối thiểu
+    "div_lookback": 10, "div_recent": 3, "rsi_div_gap": 2.0,
+    # v3 — độ rộng xác nhận trend: % mã trên MA20 ≥ x là lan tỏa, < y là chỉ vài cổ phiếu kéo
+    "breadth_confirm_pct": 60, "breadth_narrow_pct": 50,
+    # v3 — RRG: làm mượt EMA, cửa sổ RS-Ratio, độ trễ RS-Momentum, ngưỡng "cải thiện rõ"
+    "rrg_smooth": 5, "rrg_window": 20, "rrg_mom": 5, "rrg_near": 99.0,
+    "pick_sectors": 3, "pick_per_sector": 3,
+    # v3 — tỷ trọng cổ phiếu gợi ý (% NAV) theo hành động, bước điều chỉnh
+    "alloc_base": {"Đứng ngoài": 10, "Giảm tỷ trọng": 30, "Thăm dò tỷ trọng nhỏ": 40,
+                   "Nắm giữ": 70, "Tăng tỷ trọng": 90},
+    "alloc_step": 10,
 }
 
 # ── Từ điển cố định ────────────────────────────────────────────────
@@ -496,6 +514,326 @@ def invalidation_level(snap, bias, sup, res):
     return None, None
 
 
+# ── v3: Trend có xác nhận không? Điểm đảo chiều. Dòng tiền ngành (RRG). Tỷ trọng ──
+REVERSAL_CANDLES = ("Hammer", "Shooting Star", "Bullish Engulfing", "Bearish Engulfing",
+                    "Morning Star", "Evening Star")
+
+
+def reversal_candles(snap):
+    """Mẫu nến đảo chiều của phiên gần nhất: trả về (danh sách tên nến tăng, danh sách tên nến giảm)."""
+    bull, bear = [], []
+    for p in snap.get("candles") or []:
+        name = p.get("name", "")
+        if not any(name.startswith(n) for n in REVERSAL_CANDLES):
+            continue
+        clean = name.replace("🔨", "").replace("⭐", "").replace("🌅", "").replace("🌆", "").strip()
+        (bull if p.get("type") == "bullish" else bear if p.get("type") == "bearish" else []).append(clean)
+    return bull, bear
+
+
+def _div(prices, osc, lookback, recent, gap):
+    """Phân kỳ giữa giá và một chuỗi dao động/độ rộng cùng độ dài.
+    Đáy: giá tạo đáy thấp hơn nhưng chuỗi kia tạo đáy cao hơn (dương). Đỉnh: ngược lại (âm)."""
+    n = min(len(prices), len(osc))
+    if n < lookback:
+        return None
+    p, o = prices[-lookback:], osc[-lookback:]
+    early, late = range(0, lookback - recent), range(lookback - recent, lookback)
+    i_lo_e, i_lo_l = min(early, key=lambda i: p[i]), min(late, key=lambda i: p[i])
+    i_hi_e, i_hi_l = max(early, key=lambda i: p[i]), max(late, key=lambda i: p[i])
+    if p[i_lo_l] < p[i_lo_e] and min(o[i] for i in late) > min(o[i] for i in early) + gap:
+        return "bull"
+    if p[i_hi_l] > p[i_hi_e] and max(o[i] for i in late) < max(o[i] for i in early) - gap:
+        return "bear"
+    return None
+
+
+def momentum_check(snap, bias):
+    """Động lượng của xu hướng hiện tại mạnh lên hay suy yếu: phân kỳ RSI14, MACD histogram 3 phiên, ROC10 so với 5 phiên trước."""
+    c = CONFIG
+    facts = []
+    rsi_div = _div(snap.get("close_hist") or [], snap.get("rsi14_hist") or [],
+                   c["div_lookback"], c["div_recent"], c["rsi_div_gap"])
+    h = [x for x in (snap.get("macd_hist") or []) if x is not None]
+    macd_dir = 0
+    if len(h) >= 3:
+        if h[-1] < h[-2] < h[-3]:
+            macd_dir = -1
+        elif h[-1] > h[-2] > h[-3]:
+            macd_dir = 1
+    r10, r10p = snap.get("roc10"), snap.get("roc10_prev5")
+    roc_dir = 0 if r10p is None else (1 if r10 > r10p else (-1 if r10 < r10p else 0))
+    if rsi_div == "bear":
+        facts.append("phân kỳ âm RSI14 (giá lên đỉnh mới, RSI thấp hơn đỉnh trước)")
+    elif rsi_div == "bull":
+        facts.append("phân kỳ dương RSI14 (giá xuống đáy mới, RSI cao hơn đáy trước)")
+    if macd_dir:
+        facts.append(f"MACD histogram {'tăng' if macd_dir > 0 else 'giảm'} 3 phiên liên tiếp")
+    if r10p is not None and roc_dir:
+        facts.append(f"ROC10 {_pct(r10)} so với {_pct(r10p)} 5 phiên trước")
+    up = bias >= 0
+    weak = (rsi_div == ("bear" if up else "bull")) or (macd_dir == (-1 if up else 1) and roc_dir == (-1 if up else 1))
+    strong = (not weak and macd_dir == (1 if up else -1) and roc_dir == (1 if up else -1))
+    state = "Suy yếu" if weak else ("Mạnh lên" if strong else "Ổn định")
+    return {"state": state, "against": weak, "with": strong, "rsi_div": rsi_div, "facts": facts}
+
+
+def _sector_share(snap):
+    sp = [v for n, v in (snap.get("sector_perf") or []) if n != "Khác"]
+    return sum(1 for v in sp if v > 0) / len(sp) * 100 if sp else None
+
+
+def _pct_ma20(snap):
+    ext = snap.get("breadth_ext") or {}
+    if ext.get("pct_above_ma20") is not None:
+        return ext["pct_above_ma20"]
+    h = snap.get("ma20_history") or []
+    return h[-1]["pct"] if h else None
+
+
+def breadth_confirmation(snap, f, bias):
+    """Độ rộng có xác nhận xu hướng không: lan tỏa nhiều nhóm, tập trung vài nhóm hay chỉ vài cổ phiếu kéo."""
+    c = CONFIG
+    pct20 = _pct_ma20(snap)
+    hist = f["breadth"].get("hist") or {}
+    bmom = hist.get("momentum")
+    share = _sector_share(snap)
+    facts = []
+    if pct20 is not None:
+        facts.append(f"{pct20:.1f}% mã trên MA20")
+    if bmom is not None:
+        facts.append(f"động lượng độ rộng {bmom:+.0f}")
+    if share is not None:
+        facts.append(f"{share:.0f}% số ngành tăng trong phiên")
+    if pct20 is None and bmom is None and share is None:
+        return {"confirm": None, "state": "Không đủ dữ liệu độ rộng", "facts": []}
+    if bias == 0:
+        return {"confirm": None, "state": "Chưa có xu hướng để kiểm chứng", "facts": facts}
+    s = bias  # chiều cần xác nhận
+    hot = c["breadth_confirm_pct"] if s > 0 else 100 - c["breadth_confirm_pct"]
+    broad = ((pct20 is None or (pct20 >= hot if s > 0 else pct20 <= hot))
+             and (bmom is None or bmom * s >= c["bmom_lean"])
+             and (share is None or (share >= 50 if s > 0 else share <= 50)))
+    narrow = ((pct20 is not None and (pct20 < c["breadth_narrow_pct"] if s > 0 else pct20 > c["breadth_narrow_pct"]))
+              or (bmom is not None and bmom * s < 0))
+    if broad:
+        state, confirm = ("Lan tỏa nhiều nhóm" if s > 0 else "Bán lan tỏa nhiều nhóm"), "Có"
+    elif narrow:
+        state, confirm = (("Chỉ một số cổ phiếu kéo chỉ số" if s > 0 else "Giảm chỉ tập trung ở một số cổ phiếu lớn"),
+                          "Không")
+    else:
+        state, confirm = "Tập trung vào một số nhóm", "Một phần"
+    return {"confirm": confirm, "state": state, "facts": facts}
+
+
+def trend_assessment(snap, f, bias):
+    """I. Thị trường có trend không, trend có được xác nhận không → xác suất xu hướng tiếp diễn."""
+    mom = momentum_check(snap, bias)
+    bull_c, bear_c = reversal_candles(snap)
+    against_c = bear_c if bias > 0 else (bull_c if bias < 0 else [])
+    conf = breadth_confirmation(snap, f, bias)
+    if bias == 0:
+        lean = []
+        if mom["rsi_div"] == "bull" or bull_c:
+            lean.append("nghiêng tăng")
+        if mom["rsi_div"] == "bear" or bear_c:
+            lean.append("nghiêng giảm")
+        return {"has_trend": False, "prob": None, "momentum": mom, "against_candles": [], "candles": bull_c + bear_c,
+                "confirm": conf, "score": 0, "lean": lean[0] if len(lean) == 1 else None}
+    score = (1 if mom["with"] else (-1 if mom["against"] else 0)) - (1 if against_c else 0)
+    score += {"Có": 1, "Không": -1}.get(conf["confirm"], 0)
+    prob = "Cao" if score >= 2 else ("Thấp" if score <= -1 else "Trung bình")
+    return {"has_trend": True, "prob": prob, "momentum": mom, "against_candles": against_c,
+            "candles": bull_c + bear_c, "confirm": conf, "score": score}
+
+
+def _aligned(series_by_date, dates):
+    vals = [series_by_date.get(d) for d in dates]
+    return vals if all(v is not None for v in vals) else None
+
+
+def reversal_check(snap, bias):
+    """II. Điểm đảo chiều: % mã trên MA20 ở vùng cực (≥80 / ≤20) là cảnh báo sớm;
+    nến đảo chiều hoặc phân kỳ A/D (hay % trên MA20) với chỉ số là xác nhận."""
+    c = CONFIG
+    pct20 = _pct_ma20(snap)
+    hist = snap.get("ma20_history") or []
+    recent = [h["pct"] for h in hist[-c["div_recent"] - 2:]] + ([pct20] if pct20 is not None else [])
+    if not recent:
+        return {"kind": None, "status": None, "facts": [], "pct20": None}
+    kind = None
+    if max(recent) >= c["ma20_hot"]:
+        kind = "top"
+    elif min(recent) <= c["ma20_cold"]:
+        kind = "bottom"
+    if kind is None:
+        return {"kind": None, "status": None, "facts": [], "pct20": pct20}
+    zone_val = max(recent) if kind == "top" else min(recent)
+    facts = [f"% mã trên MA20 {'chạm' if pct20 != zone_val else 'ở'} {zone_val:.1f}% "
+             f"({'≥' if kind == 'top' else '≤'} {c['ma20_hot'] if kind == 'top' else c['ma20_cold']})"]
+    confirms = []
+    bull_c, bear_c = reversal_candles(snap)
+    if kind == "top" and bear_c:
+        confirms.append("nến đảo chiều giảm " + ", ".join(bear_c))
+    if kind == "bottom" and bull_c:
+        confirms.append("nến đảo chiều tăng " + ", ".join(bull_c))
+    # phân kỳ A/D tích lũy với chỉ số (căn theo ngày)
+    idx = snap.get("close_by_date") or {}
+    adh = snap.get("ad_history") or []
+    want = "bear" if kind == "top" else "bull"
+    if adh and idx:
+        dates = [r["date"] for r in adh if r["date"] in idx][-c["div_lookback"]:]
+        if len(dates) >= c["div_lookback"]:
+            cum = {r["date"]: r["cumulative"] for r in adh}
+            if _div(_aligned(idx, dates), _aligned(cum, dates), c["div_lookback"], c["div_recent"], 0) == want:
+                confirms.append("phân kỳ " + ("âm" if kind == "top" else "dương") + " giữa đường A/D và chỉ số "
+                                + ("(chỉ số lên đỉnh mới nhưng số mã tăng ít dần)" if kind == "top"
+                                   else "(chỉ số xuống đáy mới nhưng một số cổ phiếu đã ngừng rơi)"))
+    if hist and idx and not any(x.startswith("phân kỳ") for x in confirms):
+        dates = [h["date"] for h in hist if h["date"] in idx][-c["div_lookback"]:]
+        if len(dates) >= c["div_lookback"]:
+            pm = {h["date"]: h["pct"] for h in hist}
+            if _div(_aligned(idx, dates), _aligned(pm, dates), c["div_lookback"], c["div_recent"], 2) == want:
+                confirms.append("phân kỳ " + ("âm" if kind == "top" else "dương") + " giữa % mã trên MA20 và chỉ số")
+    status = "Xác nhận" if confirms else "Cảnh báo sớm"
+    if kind == "top":
+        if bias == 0:
+            act = "Độ rộng quá mua trong vùng đi ngang: chốt bớt ở cận trên, không mua đuổi"
+        elif bias > 0:
+            act = ("Chốt bớt khoảng 1/3 vị thế để thoát sớm, phần còn lại giữ tới khi từng mã có tín hiệu cắt riêng"
+                   if confirms else "Không mua đuổi, chuẩn bị chốt bớt nếu xuất hiện nến đảo chiều hoặc phân kỳ A/D")
+        else:
+            act = "Đỉnh của nhịp hồi: dùng nhịp hồi để ra bớt hàng"
+    else:
+        if bias < 0:
+            act = ("Nhịp hồi trong xu hướng giảm có thể bắt đầu: tận dụng để ra bớt hàng, chỉ đánh ngắn tỷ trọng nhỏ"
+                   if confirms else "Không bán đuổi ở vùng quá bán độ rộng, chờ nhịp hồi để hạ tỷ trọng")
+        elif bias == 0:
+            act = "Độ rộng quá bán trong vùng đi ngang: có thể mua thăm dò ở cận dưới"
+        else:
+            act = "Độ rộng quá bán trong xu hướng tăng: nhịp điều chỉnh có thể sắp kết thúc"
+    return {"kind": kind, "status": status, "facts": facts + confirms, "confirms": confirms,
+            "action": act, "pct20": pct20}
+
+
+def _ema(xs, n):
+    k, out = 2 / (n + 1), []
+    for x in xs:
+        out.append(x if not out else out[-1] + k * (x - out[-1]))
+    return out
+
+
+RRG_STANCE = {
+    "Leading": "Giữ dài, đang dẫn dắt",
+    "Improving_hi": "Cải thiện rõ: mua dần, có thể giữ dài",
+    "Improving_lo": "Còn nền thấp: chỉ đánh ngắn",
+    "Weakening": "Suy yếu: chốt dần, không mua mới",
+    "Lagging": "Tránh",
+}
+RRG_LABEL = {"Leading": "Dẫn dắt", "Improving": "Cải thiện", "Weakening": "Suy yếu", "Lagging": "Tụt hậu"}
+
+
+def _quadrant(ratio, mom):
+    if ratio >= 100:
+        return "Leading" if mom >= 100 else "Weakening"
+    return "Improving" if mom >= 100 else "Lagging"
+
+
+def build_sector_series(close_by_sym, sector_of, min_stocks=3, n=70):
+    """Chỉ số ngành đồng tỷ trọng (gốc 100) từ lợi suất ngày của các mã trong ngành.
+    Trả về {'dates': [...], 'sectors': {tên: [giá trị]}, 'market': [giá trị]} hoặc None."""
+    if not close_by_sym:
+        return None
+    count = {}
+    for m in close_by_sym.values():
+        for d in m:
+            count[d] = count.get(d, 0) + 1
+    need = 0.5 * len(close_by_sym)
+    dates = sorted(d for d, k in count.items() if k >= need)[-n:]
+    if len(dates) < 30:
+        return None
+    groups = {}
+    for sym, sec in sector_of.items():
+        if sec and sec not in ('Khác', 'Tất cả HOSE') and sym in close_by_sym:
+            groups.setdefault(sec, []).append(sym)
+
+    def _index(syms):
+        level, out = 100.0, [100.0]
+        for i in range(1, len(dates)):
+            rets = []
+            for s in syms:
+                a, b = close_by_sym[s].get(dates[i - 1]), close_by_sym[s].get(dates[i])
+                if a and b:
+                    rets.append(b / a - 1)
+            level *= 1 + (sum(rets) / len(rets) if rets else 0.0)
+            out.append(round(level, 4))
+        return out
+
+    sectors = {sec: _index(syms) for sec, syms in groups.items() if len(syms) >= min_stocks}
+    return {'dates': dates, 'sectors': sectors, 'market': _index(list(close_by_sym))}
+
+
+
+def rrg_analysis(snap):
+    """Xấp xỉ RRG cho từng ngành so với chỉ số chung:
+    RS = ngành / chỉ số, làm mượt EMA; RS-Ratio = 100 × RS / TB(RS, N); RS-Momentum = 100 × RS-Ratio / RS-Ratio k phiên trước."""
+    c = CONFIG
+    ss = snap.get("sector_series")
+    if not ss or not ss.get("sectors"):
+        return []
+    dates = ss["dates"]
+    bench = _aligned(snap.get("close_by_date") or {}, dates) if snap.get("symbol") == "VNINDEX" else None
+    bench = bench or ss["market"]
+    w, k = c["rrg_window"], c["rrg_mom"]
+    out = []
+    for name, series in ss["sectors"].items():
+        rs = _ema([s / b * 100 for s, b in zip(series, bench) if b], c["rrg_smooth"])
+        if len(rs) < w + 2 * k:
+            continue
+        ratio = [100 * rs[i] / (sum(rs[i - w + 1:i + 1]) / w) for i in range(w - 1, len(rs))]
+        mom = [100 * ratio[i] / ratio[i - k] for i in range(k, len(ratio))]
+        r_now, m_now = ratio[-1], mom[-1]
+        q = _quadrant(r_now, m_now)
+        q_prev = _quadrant(ratio[-1 - k], mom[-1 - k]) if len(mom) > k else q
+        stance_key = q if q != "Improving" else ("Improving_hi" if r_now >= c["rrg_near"] else "Improving_lo")
+        out.append({"sector": name, "rs_ratio": round(r_now, 2), "rs_mom": round(m_now, 2),
+                    "quadrant": q, "prev_quadrant": q_prev, "stance": RRG_STANCE[stance_key],
+                    "ret_20d": round(series[-1] / series[-21] * 100 - 100, 2) if len(series) > 20 else None})
+    order = {"Improving": 0, "Leading": 1, "Weakening": 2, "Lagging": 3}
+    out.sort(key=lambda x: (order[x["quadrant"]], -x["rs_mom"]))
+    return out
+
+
+def stock_picks(snap, rrg):
+    """Cổ phiếu ưu tiên trong các ngành Cải thiện / Dẫn dắt: trên MA20, hệ swing đang BUY, xếp theo % tăng 20 phiên."""
+    c = CONFIG
+    rs = snap.get("raw_stocks") or {}
+    picks = []
+    for r in [x for x in rrg if x["quadrant"] in ("Improving", "Leading")][:c["pick_sectors"]]:
+        cands = [(s, d) for s, d in rs.items()
+                 if d.get("sector") == r["sector"] and d.get("is_above_sma20") and d.get("swing_trend") == "BUY"]
+        cands.sort(key=lambda x: x[1].get("ret_20d") if x[1].get("ret_20d") is not None else -999, reverse=True)
+        picks.append({"sector": r["sector"], "stance": r["stance"],
+                      "stocks": [{"ticker": s, "ret_20d": d.get("ret_20d")} for s, d in cands[:c["pick_per_sector"]]]})
+    return picks
+
+
+def allocation(v, trend, rev):
+    """Tỷ trọng cổ phiếu gợi ý (% NAV): mức gốc theo hành động, trừ theo xác nhận trend và cảnh báo đảo chiều."""
+    c = CONFIG
+    base = c["alloc_base"][v["action"]]
+    adj = []
+    if v["bias"] > 0:
+        if trend["confirm"]["confirm"] == "Không":
+            adj.append((-c["alloc_step"], "độ rộng không xác nhận xu hướng tăng"))
+        if trend["prob"] == "Thấp":
+            adj.append((-c["alloc_step"], "xác suất xu hướng tăng tiếp diễn thấp"))
+        if rev["kind"] == "top" and rev["status"] == "Cảnh báo sớm":
+            adj.append((-c["alloc_step"], "cảnh báo sớm đỉnh độ rộng"))
+    pct = max(0, min(100, base + sum(a for a, _ in adj)))
+    return {"pct": pct, "base": base, "adjust": adj}
+
+
 # ── Bước 4: tổng hợp kết luận ──────────────────────────────────────
 def build_verdict(snap):
     c = CONFIG
@@ -514,6 +852,10 @@ def build_verdict(snap):
         ratio = f["breadth"].get("ratio")
         if ratio is not None and ratio < c["ad_broad_down"]:
             downgrade_reasons.append(f"độ rộng lan tỏa giảm (A/D {ratio:.2f})")
+    trend = trend_assessment(snap, f, bias)
+    rev = reversal_check(snap, bias)
+    if bias > 0 and rev["kind"] == "top" and rev["status"] == "Xác nhận":
+        downgrade_reasons.append("tín hiệu đảo chiều đỉnh đã xác nhận (" + "; ".join(rev["confirms"]) + ")")
     if downgrade_reasons and idx > 0:
         idx -= 1
     action = ACTIONS[idx]
@@ -557,6 +899,22 @@ def build_verdict(snap):
         elif ib["pct_above_ma20"] <= 100 - c["internal_short_pct"]:
             _extra(f"Độ rộng VN30 yếu: chỉ {ib['pct_above_ma20']:.1f}% mã trên MA20", -1)
 
+    # Tín hiệu v3: động lượng, nến đảo chiều, độ rộng xác nhận, điểm đảo chiều
+    mom = trend["momentum"]
+    if bias != 0 and mom["against"]:
+        _extra("Động lượng " + ("tăng" if bias > 0 else "giảm") + " suy yếu: " + ", ".join(mom["facts"]), -bias)
+    if trend["against_candles"]:
+        _extra("Nến đảo chiều " + ("giảm" if bias > 0 else "tăng") + ": " + ", ".join(trend["against_candles"]), -bias)
+    cf = trend["confirm"]
+    if cf["confirm"] == "Có":
+        _extra(f"Độ rộng xác nhận xu hướng ({cf['state'].lower()}: {', '.join(cf['facts'])})", bias)
+    elif cf["confirm"] == "Không":
+        _extra(f"Độ rộng không xác nhận xu hướng ({cf['state'].lower()}: {', '.join(cf['facts'])})", -bias)
+    if rev["kind"]:
+        rd = -1 if rev["kind"] == "top" else 1
+        if bias == 0 or rd == -bias:
+            _extra(f"{rev['status']} đảo chiều {'đỉnh' if rev['kind'] == 'top' else 'đáy'}: {'; '.join(rev['facts'])}", rd)
+
     # Độ tin cậy
     if bias == 0:
         confidence = "Cao" if snap["adx"] < c["adx_very_flat"] else "Trung bình"
@@ -573,7 +931,14 @@ def build_verdict(snap):
     sup, res = key_levels(snap)
     inv, inv_src = invalidation_level(snap, bias, sup, res)
 
+    v3 = {"trend": trend, "reversal": rev}
+    rrg = rrg_analysis(snap)
+    v3["rrg"] = rrg
+    v3["picks"] = stock_picks(snap, rrg)
+    v3["allocation"] = allocation({"action": action, "bias": bias}, trend, rev)
+
     return {
+        **v3,
         "regime_key": key, "regime": label, "rule_no": rule_no, "bias": bias,
         "base_action": base_action, "action": action, "downgrade_reasons": downgrade_reasons,
         "confidence": confidence, "conf_score": conf_score, "main_scenario": main_scenario,
@@ -648,7 +1013,7 @@ def summary_sentence(snap, v):
     if watch:
         out += f"; cần lưu ý {watch}"
     out += f". Xu hướng: {_horizon_text(f['ma']['hz3'])}"
-    out += f". Hành động: **{v['action']}**"
+    out += f". Hành động: **{v['action']}**, tỷ trọng cổ phiếu gợi ý **{v['allocation']['pct']}%**"
     if v["bias"] >= 0 and v.get("lead") and v["lead"]["return_20d"] > 0 and v["action"] != "Đứng ngoài":
         out += f", ưu tiên nhóm {LEADER_LABEL.get(v['lead']['symbol'], v['lead']['symbol'])}"
     if v["bias"] == 0 and v["support"] and v["resistance"]:
@@ -742,9 +1107,10 @@ def build_general_md(snap, v, market_stats_md="", breadth_md=""):
         "### 2. Nhận định tổng hợp",
         build_assessment_md(snap, v),
     ]
+    md += ["", "### 3. Khung quyết định: Trend, Đảo chiều, Dòng tiền, Tỷ trọng", decision_section_md(snap, v)]
     f = v["factors"]
     if market_stats_md or f["sector"].get("lead"):
-        md += ["", "### 3. Thống kê Cổ phiếu & Nhóm ngành"]
+        md += ["", "### 4. Thống kê Cổ phiếu & Nhóm ngành"]
         if f["sector"].get("lead"):
             md.append(f"**Ngành mạnh nhất:** {f['sector']['lead']}  \n**Ngành yếu nhất:** {f['sector']['lag']}")
             md.append("")
@@ -752,11 +1118,103 @@ def build_general_md(snap, v, market_stats_md="", breadth_md=""):
             md.append(market_stats_md)
     br = breadth_section_md(snap, v)
     if breadth_md or br:
-        md += ["", "### 4. Độ rộng thị trường"] + ([br, ""] if br else []) + ([breadth_md] if breadth_md else [])
+        md += ["", "### 5. Độ rộng thị trường"] + ([br, ""] if br else []) + ([breadth_md] if breadth_md else [])
     ld = leaders_section_md(snap, v)
     if ld:
-        md += ["", "### 5. Nhóm dẫn dắt", ld]
+        md += ["", "### 6. Nhóm dẫn dắt", ld]
     return "\n".join(md) + FOOTER
+
+
+def decision_section_md(snap, v):
+    """Khung quyết định v3: I. Trend, II. Điểm đảo chiều, III. Dòng tiền ngành và cổ phiếu, IV. Tỷ trọng."""
+    f, t, rev, al = v["factors"], v["trend"], v["reversal"], v["allocation"]
+    bias, mom, cf = v["bias"], v["trend"]["momentum"], v["trend"]["confirm"]
+    word = {1: "tăng", -1: "giảm"}.get(bias)
+    out = ["**I. Thị trường có trend không, trend có được xác nhận không?**"]
+    out.append(f"- **Giá và xu hướng:** {EMOJI[bias]} {v['regime']} ({_horizon_text(f['ma']['hz3'])}).")
+    out.append(f"- **Động lượng:** {mom['state']}" + (f" ({', '.join(mom['facts'])})." if mom["facts"] else "."))
+    out.append("- **Nến đảo chiều phiên gần nhất:** " + (", ".join(t["candles"]) if t["candles"] else "không có") + ".")
+    out.append(f"- **Độ rộng kiểm chứng:** {cf['state']}" + (f" ({', '.join(cf['facts'])})" if cf["facts"] else "")
+               + (f", xác nhận xu hướng: **{cf['confirm']}**." if cf["confirm"] else "."))
+    if not t["has_trend"]:
+        concl = "Chưa có xu hướng rõ: giữ tỷ trọng thấp, giao dịch ngắn theo vùng giá"
+        if t.get("lean"):
+            concl += f" (tín hiệu đang {t['lean']})"
+    else:
+        concl = f"Xác suất xu hướng {word} tiếp diễn: **{t['prob']}**. "
+        if bias > 0:
+            concl += ("Trend tăng được xác nhận: nắm giữ nhiều cổ phiếu, chọn mã theo dòng tiền ngành"
+                      if cf["confirm"] == "Có" and t["prob"] != "Thấp"
+                      else "Trend tăng chưa được xác nhận đầy đủ: giữ cổ phiếu mạnh, chưa nâng tỷ trọng")
+        else:
+            concl += ("Trend giảm được xác nhận: giảm bớt tỷ trọng, không bắt đáy"
+                      if cf["confirm"] == "Có" and t["prob"] != "Thấp"
+                      else "Trend giảm nhưng chưa lan tỏa đầy đủ: hạ tỷ trọng dần, ưu tiên bán ở nhịp hồi")
+    out += [f"- **Kết luận:** {concl}.", ""]
+
+    out.append("**II. Điểm đảo chiều**")
+    c = CONFIG
+    if rev["kind"]:
+        out.append(f"- **{rev['status']} đảo chiều {'đỉnh' if rev['kind'] == 'top' else 'đáy'}:** {'; '.join(rev['facts'])}.")
+        if rev["status"] == "Cảnh báo sớm":
+            out.append("- Chưa có xác nhận bằng nến đảo chiều hoặc phân kỳ A/D với chỉ số.")
+        out.append(f"- **Hành động:** {rev['action']}.")
+    elif rev.get("pct20") is not None:
+        out.append(f"- Chưa có tín hiệu: {rev['pct20']:.1f}% mã trên MA20, nằm giữa {c['ma20_cold']}% và {c['ma20_hot']}%.")
+    else:
+        out.append("- Chưa đủ dữ liệu % mã trên MA20.")
+    out.append("")
+
+    rrg = v["rrg"]
+    out.append("**III. Dòng tiền ngành (RRG) và cổ phiếu ưu tiên**")
+    if rrg:
+        bench = "VNINDEX" if snap.get("symbol") == "VNINDEX" else "toàn thị trường (đồng tỷ trọng)"
+        out += ["", f"| Ngành | Góc RRG | RS-Ratio | RS-Momentum | 20 phiên | Chiến lược |", "|---|---|---|---|---|---|"]
+        for r in rrg:
+            q = RRG_LABEL[r["quadrant"]]
+            if r["prev_quadrant"] != r["quadrant"]:
+                q += f" (từ {RRG_LABEL[r['prev_quadrant']]})"
+            ret = _pct(r["ret_20d"]) if r["ret_20d"] is not None else "N/A"
+            out.append(f"| {r['sector']} | {q} | {r['rs_ratio']:.2f} | {r['rs_mom']:.2f} | {ret} | {r['stance']} |")
+        out.append("")
+        out.append(f"*RRG so với {bench}: RS-Ratio > 100 là mạnh hơn chỉ số, RS-Momentum > 100 là sức mạnh tương đối "
+                   "đang tăng. Ưu tiên nhóm Cải thiện (tiền bắt đầu vào), sau đó nhóm Dẫn dắt.*")
+        picks = [p for p in v["picks"] if p["stocks"]]
+        if picks:
+            title = ("Cổ phiếu ưu tiên" if v["action"] not in ("Đứng ngoài", "Giảm tỷ trọng")
+                     else "Danh sách theo dõi (chưa mua khi hành động chung là " + v["action"] + ")")
+            out.append("")
+            out.append(f"**{title}** (trên MA20, hệ swing đang BUY):")
+            for p in picks:
+                stocks = ", ".join(s["ticker"] + (f" ({_pct(s['ret_20d'])})" if s["ret_20d"] is not None else "")
+                                   for s in p["stocks"])
+                out.append(f"- {p['sector']} ({p['stance'][:1].lower() + p['stance'][1:]}): {stocks}")
+        elif any(r["quadrant"] in ("Improving", "Leading") for r in rrg):
+            out.append("")
+            out.append("Chưa có cổ phiếu nào trong nhóm Cải thiện / Dẫn dắt đạt đủ điều kiện (trên MA20, hệ swing BUY).")
+    else:
+        out.append("- Chưa đủ dữ liệu lịch sử giá theo ngành để dựng RRG.")
+    out.append("")
+
+    out.append(f"**IV. Tỷ trọng cổ phiếu gợi ý: {al['pct']}% NAV**")
+    note = f"- Mức gốc {al['base']}% theo hành động **{v['action']}**"
+    if al["adjust"]:
+        note += "; " + "; ".join(f"{a:+d}% vì {why}" for a, why in al["adjust"])
+    out.append(note + ".")
+    long_s = [r["sector"] for r in rrg if r["stance"].startswith(("Giữ dài", "Cải thiện rõ"))][:3]
+    short_s = [r["sector"] for r in rrg if r["stance"].startswith("Còn nền thấp")][:3]
+    if al["pct"] > 10 and (long_s or short_s):
+        parts = []
+        if long_s:
+            parts.append("phần giữ dài đặt vào " + ", ".join(long_s))
+        if short_s:
+            parts.append("phần đánh ngắn (không quá 1/3 tỷ trọng) ở " + ", ".join(short_s))
+        line = "; ".join(parts)
+        out.append("- " + line[:1].upper() + line[1:] + ".")
+    if bias < 0 and rev["kind"] == "bottom":
+        out.append("- Nếu nhịp hồi xảy ra, chỉ dùng tối đa 10% NAV đánh ngắn và tận dụng nhịp hồi để hạ tỷ trọng.")
+    out.append("- Vị thế còn lại giữ tới khi từng mã có tín hiệu cắt lỗ / chốt lời riêng.")
+    return "\n".join(out)
 
 
 def breadth_section_md(snap, v):
@@ -1005,6 +1463,13 @@ def build_commentary(snap, market_stats_md="", breadth_md="", volatility_value=N
             "summary": summary_sentence(snap, v),
             "confidence_score": v["conf_score"],
             "horizons": {k: st for k, (st, _) in v["factors"]["ma"]["hz3"].items()},
+            "allocation_pct": v["allocation"]["pct"],
+            "trend_probability": v["trend"]["prob"],
+            "trend_confirmed": v["trend"]["confirm"]["confirm"],
+            "momentum": v["trend"]["momentum"]["state"],
+            "reversal": {"kind": v["reversal"]["kind"], "status": v["reversal"]["status"]},
+            "sector_rrg": v["rrg"],
+            "stock_picks": v["picks"],
         },
         "general_markdown": build_general_md(snap, v, market_stats_md, breadth_md),
         "scenario_markdown": build_scenario_md(snap, v, volatility_value),
