@@ -42,8 +42,6 @@ CONFIG = {
     "atr_low_pct": 1.5, "atr_high_pct": 3.0,
     # Độ tin cậy (% nhóm cùng chiều)
     "conf_high": 75, "conf_mid": 50,
-    # v2 — quá mua / quá bán ngắn hạn (RSI5)
-    "rsi5_overbought": 75, "rsi5_oversold": 25,
     # v2 — động lượng độ rộng: TB 5 phiên của (tăng − giảm) / (tăng + giảm) × 100
     "bmom_broad": 20, "bmom_lean": 5,
     # v2 — xu hướng dài hạn đi ngang: giá cách MA200 < x% và MA200 thay đổi < y% trong 20 phiên
@@ -403,11 +401,6 @@ def classify_factors(snap):
     ob_reasons, os_reasons = [], []
     if rsi > c["rsi_overbought"]:
         ob_reasons.append(f"RSI14 {rsi:.1f}")
-    rsi5 = snap.get("rsi5") or 0
-    if rsi5 > c["rsi5_overbought"]:
-        ob_reasons.append(f"RSI5 {rsi5:.1f}")
-    if 0 < rsi5 < c["rsi5_oversold"]:
-        os_reasons.append(f"RSI5 {rsi5:.1f}")
     if kh and close > kh:
         ob_reasons.append(f"giá trên Keltner trên ({_p(kh)})")
     if 0 < rsi < c["rsi_oversold"]:
@@ -1334,9 +1327,9 @@ def build_trend_md(snap, v):
         f"| **ADX** | `{snap['adx']:.2f}` | Xu hướng {f['adx_state']} |",
         f"| **ATR** | `{snap['atr']:.2f}` ({f['atr_pct']:.2f}% giá) | Biến động {f['volatility_state']} |",
         f"| **ROC10 / ROC20** | `{_pct(snap['roc10'])}` / `{_pct(snap['roc20'])}` | Động lượng {f['momentum']['state'].lower()} |",
-        f"| **RSI5 / RSI14** | `{(snap.get('rsi5') or 0):.1f}` / `{snap['rsi14']:.1f}` | "
-        + ("Quá mua ngắn hạn" if (snap.get('rsi5') or 0) > CONFIG['rsi5_overbought']
-           else ("Quá bán ngắn hạn" if 0 < (snap.get('rsi5') or 0) < CONFIG['rsi5_oversold'] else "Trung tính")) + " |",
+        f"| **RSI14** | `{snap['rsi14']:.1f}` | "
+        + ("Quá mua" if snap['rsi14'] > CONFIG['rsi_overbought']
+           else ("Quá bán" if 0 < snap['rsi14'] < CONFIG['rsi_oversold'] else "Trung tính")) + " |",
         f"| **Keltner** | `{_p(kl)} – {_p(kh)}` | {kpos} |",
         "",
         "### 2. Xu hướng theo khung thời gian",
