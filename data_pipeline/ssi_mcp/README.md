@@ -27,7 +27,13 @@ GitHub Actions không gọi được MCP, nên pipeline hằng đêm (`fetch_and
    Ghi vào `raw/top_stocks.json`:
    `{"asOfUtc": "...", "params": {"range": "1d", "toDate": "...", "limit": 10},
      "lists": {"HOSE": {"topIncreaseByPercent": [...], ...}, "HNX": {...}}}`.
-4. Chạy `python data_pipeline/ssi_mcp/build_ssi_sectors.py` và
+   **Riêng thứ 2: bỏ qua bước này.** `range=1d` tính 2 ngày dương lịch (toDate−1 và toDate),
+   nên vào thứ 2 nó gộp cả Chủ nhật và trả % tăng/giảm toàn 0 dù hôm đó có phiên. Thứ 2 chỉ làm
+   mới dữ liệu ngành (bước 1–2), không gọi `marketdata_list_top_stocks`, không chạy
+   `build_ssi_top_stocks.py`, giữ nguyên `raw/top_stocks.json` và `frontend/public/ssi_top_stocks.json`
+   của thứ 6. Từ thứ 3 đến thứ 6, nếu % tăng/giảm vẫn toàn 0 thì hôm đó không có phiên (ngày lễ):
+   dừng lại, không commit.
+4. Chạy `python data_pipeline/ssi_mcp/build_ssi_sectors.py` và (trừ thứ 2)
    `python data_pipeline/ssi_mcp/build_ssi_top_stocks.py`.
 5. Commit `raw/*.json`, `frontend/public/ssi_sectors.json` và
    `frontend/public/ssi_top_stocks.json`, push lên `main`
