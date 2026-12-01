@@ -64,19 +64,20 @@ jobs:
 
           HOUR_UTC=$(date -u +%H)
           MIN_UTC=$(date -u +%M)
-          TOTAL_MIN=$((HOUR_UTC * 60 + MIN_UTC))
-          # 07:45 UTC = 14:45 VN (market close)
+          TOTAL_MIN=$((10#$HOUR_UTC * 60 + 10#$MIN_UTC))
+          # Chỉ bỏ qua khi đang trong phiên (08:45-14:45 VN = 01:45-07:45 UTC, T2-T6),
+          # lúc đó dữ liệu chưa chốt. Cron của GitHub có thể trễ nhiều giờ (đã thấy cron
+          # 19:00 tối 30/11 chạy lúc 09:00 sáng 01/12); ngoài giờ phiên vẫn chạy bình thường
+          # vì dữ liệu EOD của phiên gần nhất đã đầy đủ.
+          SESSION_START_MIN=$((1 * 60 + 45))
           MARKET_CLOSE_MIN=$((7 * 60 + 45))
           DAY=$(date -u +%u)  # 1=Mon ... 7=Sun
 
-          if [ "$DAY" -ge 6 ]; then
-            echo "Weekend — skip"
-            echo "skip=true" >> $GITHUB_OUTPUT
-          elif [ "$TOTAL_MIN" -lt "$MARKET_CLOSE_MIN" ]; then
-            echo "Before market close ($(date -u '+%H:%M') UTC) — skip to wait for EOD data"
+          if [ "$DAY" -le 5 ] && [ "$TOTAL_MIN" -ge "$SESSION_START_MIN" ] && [ "$TOTAL_MIN" -lt "$MARKET_CLOSE_MIN" ]; then
+            echo "Trong phiên giao dịch ($(date -u '+%H:%M') UTC) — skip, giữ nguyên bản đang deploy"
             echo "skip=true" >> $GITHUB_OUTPUT
           else
-            echo "Market closed ($(date -u '+%H:%M') UTC) — running pipeline"
+            echo "Ngoài giờ phiên ($(date -u '+%H:%M') UTC) — running pipeline"
             echo "skip=false" >> $GITHUB_OUTPUT
           fi
 
@@ -93,18 +94,31 @@ jobs:
             echo "Copied custom_sectors.json to data_pipeline/"
           fi
           cd data_pipeline
+          # Xóa bản commit cũ để biết chắc output/data.json là do lần chạy này tạo ra
+          rm -f output/data.json
           python -u fetch_and_analyze.py || echo "=== Using pre-built / committed data.json ==="
 
       - name: Copy data.json to frontend/public
+        if: steps.market_check.outputs.skip != 'true'
         run: |
           mkdir -p frontend/public
           if [ -f data_pipeline/output/data.json ]; then
             cp data_pipeline/output/data.json frontend/public/data.json
             echo "Copied data_pipeline/output/data.json to frontend/public/data.json"
+          else
+            # Pipeline lỗi: giữ data.json đang chạy trên gh-pages thay vì bản commit cũ trong main
+            echo "Pipeline không tạo được data.json — dùng lại bản đang deploy trên gh-pages"
+            if git fetch --depth=1 origin gh-pages && git show FETCH_HEAD:public/data.json > /tmp/live_data.json; then
+              cp /tmp/live_data.json frontend/public/data.json
+            else
+              echo "Không lấy được data.json từ gh-pages — dùng bản commit trong main"
+            fi
           fi
           python -c "import json; d=json.load(open('frontend/public/data.json')); print('[CHECK] data.json verified successfully with', len(d), 'keys')"
 
       - name: Deploy to GitHub Pages
+        # Không deploy khi bị skip: tránh ghi đè số liệu mới trên gh-pages bằng data.json cũ trong main
+        if: steps.market_check.outputs.skip != 'true'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
