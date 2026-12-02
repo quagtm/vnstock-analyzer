@@ -2,372 +2,372 @@
  "tool": "marketdata_list_top_stocks",
  "params": {
   "range": "1d",
-  "toDate": "01/12/2026",
+  "toDate": "02/12/2026",
   "limit": 10
  },
- "asOfUtc": "2026-12-01T09:46:21Z",
+ "asOfUtc": "2026-12-02T09:44:56Z",
  "lists": {
   "HOSE": {
    "topIncreaseByPercent": [
     {
-     "symbol": "SSB",
+     "symbol": "DGC",
+     "change_by_value": 2150.0,
+     "change_by_percent": 6.94,
+     "avg_volume": 284500.0,
+     "avg_trading_amount": 9204870000.0
+    },
+    {
+     "symbol": "ADG",
+     "change_by_value": 450.0,
+     "change_by_percent": 6.82,
+     "avg_volume": 2250.0,
+     "avg_trading_amount": 15688500.0
+    },
+    {
+     "symbol": "HAS",
+     "change_by_value": 460.0,
+     "change_by_percent": 6.74,
+     "avg_volume": 4550.0,
+     "avg_trading_amount": 29273500.0
+    },
+    {
+     "symbol": "TNT",
+     "change_by_value": 510.0,
+     "change_by_percent": 6.57,
+     "avg_volume": 228850.0,
+     "avg_trading_amount": 1713184000.0
+    },
+    {
+     "symbol": "PIT",
+     "change_by_value": 500.0,
+     "change_by_percent": 5.75,
+     "avg_volume": 600.0,
+     "avg_trading_amount": 5245000.0
+    },
+    {
+     "symbol": "GEL",
+     "change_by_value": 1150.0,
+     "change_by_percent": 4.95,
+     "avg_volume": 1141550.0,
+     "avg_trading_amount": 27196442500.0
+    },
+    {
+     "symbol": "SBA",
      "change_by_value": 1050.0,
-     "change_by_percent": 6.91,
-     "avg_volume": 3898550.0,
-     "avg_trading_amount": 61268155000.0
+     "change_by_percent": 4.69,
+     "avg_volume": 2650.0,
+     "avg_trading_amount": 59717500.0
     },
     {
-     "symbol": "CCI",
-     "change_by_value": 1050.0,
-     "change_by_percent": 6.75,
-     "avg_volume": 200.0,
-     "avg_trading_amount": 3337500.0
+     "symbol": "TLD",
+     "change_by_value": 290.0,
+     "change_by_percent": 3.87,
+     "avg_volume": 734700.0,
+     "avg_trading_amount": 5593587500.0
     },
     {
-     "symbol": "JVC",
-     "change_by_value": 150.0,
-     "change_by_percent": 6.67,
-     "avg_volume": 150850.0,
-     "avg_trading_amount": 343355000.0
-    },
-    {
-     "symbol": "TNC",
-     "change_by_value": 2650.0,
-     "change_by_percent": 6.65,
-     "avg_volume": 2000.0,
-     "avg_trading_amount": 78070000.0
-    },
-    {
-     "symbol": "VTB",
-     "change_by_value": 750.0,
-     "change_by_percent": 6.49,
-     "avg_volume": 2700.0,
-     "avg_trading_amount": 31117500.0
-    },
-    {
-     "symbol": "TCB",
+     "symbol": "VGC",
      "change_by_value": 1250.0,
-     "change_by_percent": 6.14,
-     "avg_volume": 23883100.0,
-     "avg_trading_amount": 503686417500.0
+     "change_by_percent": 3.31,
+     "avg_volume": 352000.0,
+     "avg_trading_amount": 13513742500.0
     },
     {
-     "symbol": "SRC",
-     "change_by_value": 2200.0,
-     "change_by_percent": 6.06,
-     "avg_volume": 4150.0,
-     "avg_trading_amount": 161555000.0
-    },
-    {
-     "symbol": "GVR",
-     "change_by_value": 1600.0,
-     "change_by_percent": 5.82,
-     "avg_volume": 1562500.0,
-     "avg_trading_amount": 44037960000.0
-    },
-    {
-     "symbol": "TNH",
-     "change_by_value": 330.0,
-     "change_by_percent": 5.35,
-     "avg_volume": 57150.0,
-     "avg_trading_amount": 361684500.0
-    },
-    {
-     "symbol": "BFC",
-     "change_by_value": 3300.0,
-     "change_by_percent": 5.12,
-     "avg_volume": 149800.0,
-     "avg_trading_amount": 9773020000.0
+     "symbol": "CRE",
+     "change_by_value": 110.0,
+     "change_by_percent": 3.24,
+     "avg_volume": 165800.0,
+     "avg_trading_amount": 568178500.0
     }
    ],
    "topDecreaseByPercent": [
     {
-     "symbol": "VRC",
-     "change_by_value": -680.0,
-     "change_by_percent": -6.95,
-     "avg_volume": 36600.0,
-     "avg_trading_amount": 338576000.0
-    },
-    {
-     "symbol": "COM",
-     "change_by_value": -2200.0,
-     "change_by_percent": -6.93,
-     "avg_volume": 250.0,
-     "avg_trading_amount": 7535000.0
-    },
-    {
-     "symbol": "SBV",
-     "change_by_value": -380.0,
-     "change_by_percent": -6.93,
-     "avg_volume": 3750.0,
-     "avg_trading_amount": 20440500.0
-    },
-    {
      "symbol": "DCL",
-     "change_by_value": -1700.0,
-     "change_by_percent": -6.87,
-     "avg_volume": 2900.0,
-     "avg_trading_amount": 68970000.0
+     "change_by_value": -1600.0,
+     "change_by_percent": -6.94,
+     "avg_volume": 3850.0,
+     "avg_trading_amount": 85222500.0
     },
     {
-     "symbol": "HSL",
-     "change_by_value": -310.0,
-     "change_by_percent": -6.86,
-     "avg_volume": 30800.0,
-     "avg_trading_amount": 134519500.0
-    },
-    {
-     "symbol": "STK",
-     "change_by_value": -460.0,
-     "change_by_percent": -6.86,
-     "avg_volume": 80000.0,
-     "avg_trading_amount": 505486000.0
-    },
-    {
-     "symbol": "FIT",
-     "change_by_value": -160.0,
-     "change_by_percent": -6.69,
-     "avg_volume": 3267000.0,
-     "avg_trading_amount": 7424409000.0
+     "symbol": "TNC",
+     "change_by_value": -2950.0,
+     "change_by_percent": -6.94,
+     "avg_volume": 550.0,
+     "avg_trading_amount": 21895000.0
     },
     {
      "symbol": "TSA",
      "change_by_value": -700.0,
-     "change_by_percent": -6.48,
-     "avg_volume": 5900.0,
-     "avg_trading_amount": 64967500.0
+     "change_by_percent": -6.93,
+     "avg_volume": 6550.0,
+     "avg_trading_amount": 70377500.0
     },
     {
-     "symbol": "ADG",
-     "change_by_value": -390.0,
-     "change_by_percent": -5.58,
-     "avg_volume": 500.0,
-     "avg_trading_amount": 3347000.0
+     "symbol": "VRC",
+     "change_by_value": -630.0,
+     "change_by_percent": -6.92,
+     "avg_volume": 39200.0,
+     "avg_trading_amount": 348308000.0
     },
     {
-     "symbol": "LIX",
-     "change_by_value": -1150.0,
-     "change_by_percent": -5.1,
-     "avg_volume": 119300.0,
-     "avg_trading_amount": 2617165000.0
+     "symbol": "HSL",
+     "change_by_value": -290.0,
+     "change_by_percent": -6.89,
+     "avg_volume": 23250.0,
+     "avg_trading_amount": 95533500.0
+    },
+    {
+     "symbol": "BMJ",
+     "change_by_value": -800.0,
+     "change_by_percent": -6.67,
+     "avg_volume": 126700.0,
+     "avg_trading_amount": 1558752500.0
+    },
+    {
+     "symbol": "MHC",
+     "change_by_value": -370.0,
+     "change_by_percent": -6.61,
+     "avg_volume": 850.0,
+     "avg_trading_amount": 4509500.0
+    },
+    {
+     "symbol": "COM",
+     "change_by_value": -1950.0,
+     "change_by_percent": -6.6,
+     "avg_volume": 100.0,
+     "avg_trading_amount": 2857500.0
+    },
+    {
+     "symbol": "VTB",
+     "change_by_value": -700.0,
+     "change_by_percent": -5.69,
+     "avg_volume": 2700.0,
+     "avg_trading_amount": 31120000.0
+    },
+    {
+     "symbol": "STK",
+     "change_by_value": -250.0,
+     "change_by_percent": -4.0,
+     "avg_volume": 126950.0,
+     "avg_trading_amount": 780436000.0
     }
    ],
    "topbytradingamount": [
     {
-     "symbol": "FPT",
-     "change_by_value": -700.0,
-     "change_by_percent": -1.51,
-     "avg_volume": 14566450.0,
-     "avg_trading_amount": 670168565000.0
+     "symbol": "TCB",
+     "change_by_value": -400.0,
+     "change_by_percent": -1.85,
+     "avg_volume": 26048700.0,
+     "avg_trading_amount": 555868872500.0
     },
     {
-     "symbol": "TCB",
-     "change_by_value": 1250.0,
-     "change_by_percent": 6.14,
-     "avg_volume": 23883100.0,
-     "avg_trading_amount": 503686417500.0
+     "symbol": "FPT",
+     "change_by_value": -500.0,
+     "change_by_percent": -1.1,
+     "avg_volume": 11292800.0,
+     "avg_trading_amount": 515470940000.0
+    },
+    {
+     "symbol": "STB",
+     "change_by_value": 100.0,
+     "change_by_percent": 0.14,
+     "avg_volume": 6946950.0,
+     "avg_trading_amount": 499886595000.0
+    },
+    {
+     "symbol": "MBB",
+     "change_by_value": -150.0,
+     "change_by_percent": -0.8,
+     "avg_volume": 21295900.0,
+     "avg_trading_amount": 392425142500.0
     },
     {
      "symbol": "VIC",
-     "change_by_value": 7000.0,
-     "change_by_percent": 3.04,
-     "avg_volume": 1890300.0,
-     "avg_trading_amount": 437668430000.0
-    },
-    {
-     "symbol": "VPB",
-     "change_by_value": 250.0,
-     "change_by_percent": 1.22,
-     "avg_volume": 13641200.0,
-     "avg_trading_amount": 279137042500.0
+     "change_by_value": 700.0,
+     "change_by_percent": 0.3,
+     "avg_volume": 1545850.0,
+     "avg_trading_amount": 365990005000.0
     },
     {
      "symbol": "VHM",
-     "change_by_value": 800.0,
-     "change_by_percent": 1.37,
-     "avg_volume": 4424150.0,
-     "avg_trading_amount": 258991015000.0
-    },
-    {
-     "symbol": "VIX",
-     "change_by_value": 100.0,
-     "change_by_percent": 0.83,
-     "avg_volume": 20913300.0,
-     "avg_trading_amount": 252959912500.0
-    },
-    {
-     "symbol": "HPG",
-     "change_by_value": 250.0,
-     "change_by_percent": 1.25,
-     "avg_volume": 12246300.0,
-     "avg_trading_amount": 246278880000.0
-    },
-    {
-     "symbol": "HDB",
-     "change_by_value": -50.0,
-     "change_by_percent": -0.23,
-     "avg_volume": 10928850.0,
-     "avg_trading_amount": 232401347500.0
+     "change_by_value": 0.0,
+     "change_by_percent": 0.0,
+     "avg_volume": 5550550.0,
+     "avg_trading_amount": 328879730000.0
     },
     {
      "symbol": "SHB",
-     "change_by_value": 200.0,
-     "change_by_percent": 1.95,
-     "avg_volume": 22414550.0,
-     "avg_trading_amount": 230076845000.0
+     "change_by_value": -150.0,
+     "change_by_percent": -1.44,
+     "avg_volume": 25217050.0,
+     "avg_trading_amount": 260295030000.0
     },
     {
-     "symbol": "MSN",
-     "change_by_value": 1800.0,
-     "change_by_percent": 2.66,
-     "avg_volume": 3211850.0,
-     "avg_trading_amount": 219896510000.0
+     "symbol": "ACB",
+     "change_by_value": 550.0,
+     "change_by_percent": 2.78,
+     "avg_volume": 13075700.0,
+     "avg_trading_amount": 259368820000.0
+    },
+    {
+     "symbol": "VPB",
+     "change_by_value": -600.0,
+     "change_by_percent": -2.9,
+     "avg_volume": 12501000.0,
+     "avg_trading_amount": 256986377500.0
+    },
+    {
+     "symbol": "HDB",
+     "change_by_value": -150.0,
+     "change_by_percent": -0.7,
+     "avg_volume": 12022550.0,
+     "avg_trading_amount": 255299510000.0
     }
    ]
   },
   "HNX": {
    "topIncreaseByPercent": [
     {
-     "symbol": "MAC",
+     "symbol": "PIC",
      "change_by_value": 1300.0,
-     "change_by_percent": 9.85,
-     "avg_volume": 26900.0,
-     "avg_trading_amount": 389070000.0
+     "change_by_percent": 9.92,
+     "avg_volume": 3650.0,
+     "avg_trading_amount": 48580000.0
     },
     {
-     "symbol": "VMC",
-     "change_by_value": 300.0,
-     "change_by_percent": 9.68,
-     "avg_volume": 100.0,
-     "avg_trading_amount": 325000.0
+     "symbol": "TSB",
+     "change_by_value": 900.0,
+     "change_by_percent": 9.28,
+     "avg_volume": 8000.0,
+     "avg_trading_amount": 83585000.0
     },
     {
-     "symbol": "MIC",
-     "change_by_value": 700.0,
-     "change_by_percent": 9.46,
-     "avg_volume": 700.0,
-     "avg_trading_amount": 4810000.0
+     "symbol": "SAF",
+     "change_by_value": 4800.0,
+     "change_by_percent": 9.04,
+     "avg_volume": 7900.0,
+     "avg_trading_amount": 452495000.0
     },
     {
-     "symbol": "MVB",
+     "symbol": "NAP",
      "change_by_value": 1200.0,
-     "change_by_percent": 9.3,
-     "avg_volume": 7150.0,
-     "avg_trading_amount": 97785000.0
+     "change_by_percent": 9.02,
+     "avg_volume": 100.0,
+     "avg_trading_amount": 1390000.0
     },
     {
-     "symbol": "HUT",
-     "change_by_value": 1000.0,
-     "change_by_percent": 8.13,
-     "avg_volume": 2044450.0,
-     "avg_trading_amount": 25599225000.0
+     "symbol": "GLT",
+     "change_by_value": 1300.0,
+     "change_by_percent": 8.07,
+     "avg_volume": 1450.0,
+     "avg_trading_amount": 23820000.0
     },
     {
-     "symbol": "TXM",
-     "change_by_value": 300.0,
-     "change_by_percent": 8.11,
-     "avg_volume": 250.0,
-     "avg_trading_amount": 950000.0
+     "symbol": "HDA",
+     "change_by_value": 700.0,
+     "change_by_percent": 7.87,
+     "avg_volume": 818550.0,
+     "avg_trading_amount": 7183990000.0
+    },
+    {
+     "symbol": "KSD",
+     "change_by_value": 400.0,
+     "change_by_percent": 7.69,
+     "avg_volume": 1500.0,
+     "avg_trading_amount": 7920000.0
     },
     {
      "symbol": "SHE",
      "change_by_value": 400.0,
-     "change_by_percent": 6.9,
-     "avg_volume": 500.0,
-     "avg_trading_amount": 3015000.0
+     "change_by_percent": 6.45,
+     "avg_volume": 400.0,
+     "avg_trading_amount": 2590000.0
     },
     {
-     "symbol": "CIA",
-     "change_by_value": 500.0,
-     "change_by_percent": 5.88,
-     "avg_volume": 650.0,
-     "avg_trading_amount": 5600000.0
+     "symbol": "VIF",
+     "change_by_value": 700.0,
+     "change_by_percent": 5.11,
+     "avg_volume": 15350.0,
+     "avg_trading_amount": 219290000.0
     },
     {
-     "symbol": "NVB",
-     "change_by_value": 800.0,
-     "change_by_percent": 5.59,
-     "avg_volume": 828350.0,
-     "avg_trading_amount": 12239875000.0
-    },
-    {
-     "symbol": "ONE",
-     "change_by_value": 500.0,
-     "change_by_percent": 5.56,
-     "avg_volume": 1850.0,
-     "avg_trading_amount": 17475000.0
+     "symbol": "TTH",
+     "change_by_value": 100.0,
+     "change_by_percent": 5.0,
+     "avg_volume": 133000.0,
+     "avg_trading_amount": 276560000.0
     }
    ],
    "topDecreaseByPercent": [
     {
-     "symbol": "GLT",
+     "symbol": "CAN",
      "change_by_value": -1700.0,
-     "change_by_percent": -9.55,
-     "avg_volume": 2150.0,
-     "avg_trading_amount": 36400000.0
-    },
-    {
-     "symbol": "STC",
-     "change_by_value": -1000.0,
-     "change_by_percent": -8.93,
-     "avg_volume": 2350.0,
-     "avg_trading_amount": 24170000.0
+     "change_by_percent": -9.94,
+     "avg_volume": 400.0,
+     "avg_trading_amount": 6275000.0
     },
     {
      "symbol": "VTV",
      "change_by_value": -600.0,
-     "change_by_percent": -8.7,
-     "avg_volume": 1750.0,
-     "avg_trading_amount": 11085000.0
+     "change_by_percent": -9.52,
+     "avg_volume": 2400.0,
+     "avg_trading_amount": 14670000.0
     },
     {
-     "symbol": "SAF",
-     "change_by_value": -4700.0,
-     "change_by_percent": -8.13,
-     "avg_volume": 7000.0,
-     "avg_trading_amount": 400465000.0
-    },
-    {
-     "symbol": "THD",
-     "change_by_value": -3400.0,
-     "change_by_percent": -6.75,
-     "avg_volume": 48000.0,
-     "avg_trading_amount": 2391890000.0
-    },
-    {
-     "symbol": "SVN",
+     "symbol": "AMV",
      "change_by_value": -100.0,
-     "change_by_percent": -4.76,
-     "avg_volume": 70850.0,
-     "avg_trading_amount": 142205000.0
+     "change_by_percent": -9.09,
+     "avg_volume": 489750.0,
+     "avg_trading_amount": 505935000.0
     },
     {
-     "symbol": "TTH",
-     "change_by_value": -100.0,
-     "change_by_percent": -4.76,
-     "avg_volume": 73250.0,
-     "avg_trading_amount": 147980000.0
+     "symbol": "HUT",
+     "change_by_value": -1200.0,
+     "change_by_percent": -9.02,
+     "avg_volume": 2437750.0,
+     "avg_trading_amount": 30634810000.0
     },
     {
-     "symbol": "IDJ",
-     "change_by_value": -100.0,
-     "change_by_percent": -4.55,
-     "avg_volume": 149650.0,
-     "avg_trading_amount": 326650000.0
+     "symbol": "DST",
+     "change_by_value": -300.0,
+     "change_by_percent": -8.33,
+     "avg_volume": 501150.0,
+     "avg_trading_amount": 1704470000.0
     },
     {
-     "symbol": "MCO",
-     "change_by_value": -200.0,
-     "change_by_percent": -4.55,
-     "avg_volume": 950.0,
-     "avg_trading_amount": 4075000.0
+     "symbol": "UNI",
+     "change_by_value": -400.0,
+     "change_by_percent": -6.67,
+     "avg_volume": 550.0,
+     "avg_trading_amount": 3280000.0
     },
     {
-     "symbol": "ICG",
+     "symbol": "OCH",
      "change_by_value": -500.0,
-     "change_by_percent": -4.35,
-     "avg_volume": 10900.0,
-     "avg_trading_amount": 124945000.0
+     "change_by_percent": -6.58,
+     "avg_volume": 105350.0,
+     "avg_trading_amount": 764890000.0
+    },
+    {
+     "symbol": "SHN",
+     "change_by_value": -300.0,
+     "change_by_percent": -5.0,
+     "avg_volume": 54050.0,
+     "avg_trading_amount": 318180000.0
+    },
+    {
+     "symbol": "TXM",
+     "change_by_value": -200.0,
+     "change_by_percent": -5.0,
+     "avg_volume": 200.0,
+     "avg_trading_amount": 775000.0
+    },
+    {
+     "symbol": "MVB",
+     "change_by_value": -700.0,
+     "change_by_percent": -4.96,
+     "avg_volume": 6900.0,
+     "avg_trading_amount": 95960000.0
     }
    ],
    "topbytradingamount": [
@@ -375,71 +375,71 @@
      "symbol": "PVS",
      "change_by_value": 0.0,
      "change_by_percent": 0.0,
-     "avg_volume": 2772750.0,
-     "avg_trading_amount": 75653945000.0
+     "avg_volume": 2059000.0,
+     "avg_trading_amount": 56246790000.0
     },
     {
      "symbol": "SHS",
-     "change_by_value": 100.0,
-     "change_by_percent": 0.8,
-     "avg_volume": 4784050.0,
-     "avg_trading_amount": 60044765000.0
+     "change_by_value": -200.0,
+     "change_by_percent": -1.59,
+     "avg_volume": 4237500.0,
+     "avg_trading_amount": 53287670000.0
     },
     {
      "symbol": "CEO",
-     "change_by_value": 0.0,
-     "change_by_percent": 0.0,
-     "avg_volume": 3701900.0,
-     "avg_trading_amount": 39393560000.0
+     "change_by_value": -100.0,
+     "change_by_percent": -0.93,
+     "avg_volume": 3443400.0,
+     "avg_trading_amount": 36698850000.0
     },
     {
      "symbol": "IDC",
-     "change_by_value": 100.0,
-     "change_by_percent": 0.28,
-     "avg_volume": 943550.0,
-     "avg_trading_amount": 33115690000.0
-    },
-    {
-     "symbol": "MBS",
-     "change_by_value": 200.0,
-     "change_by_percent": 1.35,
-     "avg_volume": 1785700.0,
-     "avg_trading_amount": 26590035000.0
-    },
-    {
-     "symbol": "VC3",
-     "change_by_value": 200.0,
-     "change_by_percent": 0.84,
-     "avg_volume": 1120200.0,
-     "avg_trading_amount": 26442425000.0
+     "change_by_value": -100.0,
+     "change_by_percent": -0.28,
+     "avg_volume": 931650.0,
+     "avg_trading_amount": 32725720000.0
     },
     {
      "symbol": "HUT",
-     "change_by_value": 1000.0,
-     "change_by_percent": 8.13,
-     "avg_volume": 2044450.0,
-     "avg_trading_amount": 25599225000.0
+     "change_by_value": -1200.0,
+     "change_by_percent": -9.02,
+     "avg_volume": 2437750.0,
+     "avg_trading_amount": 30634810000.0
+    },
+    {
+     "symbol": "MBS",
+     "change_by_value": -200.0,
+     "change_by_percent": -1.33,
+     "avg_volume": 1793800.0,
+     "avg_trading_amount": 26803715000.0
+    },
+    {
+     "symbol": "VC3",
+     "change_by_value": -300.0,
+     "change_by_percent": -1.26,
+     "avg_volume": 999750.0,
+     "avg_trading_amount": 23699055000.0
     },
     {
      "symbol": "MST",
-     "change_by_value": 200.0,
-     "change_by_percent": 2.47,
-     "avg_volume": 1654850.0,
-     "avg_trading_amount": 13429690000.0
-    },
-    {
-     "symbol": "NVB",
-     "change_by_value": 800.0,
-     "change_by_percent": 5.59,
-     "avg_volume": 828350.0,
-     "avg_trading_amount": 12239875000.0
+     "change_by_value": -100.0,
+     "change_by_percent": -1.2,
+     "avg_volume": 1768250.0,
+     "avg_trading_amount": 14403745000.0
     },
     {
      "symbol": "VTZ",
      "change_by_value": 0.0,
      "change_by_percent": 0.0,
-     "avg_volume": 562250.0,
-     "avg_trading_amount": 11441120000.0
+     "avg_volume": 613000.0,
+     "avg_trading_amount": 12415530000.0
+    },
+    {
+     "symbol": "NVB",
+     "change_by_value": -200.0,
+     "change_by_percent": -1.32,
+     "avg_volume": 820300.0,
+     "avg_trading_amount": 12275850000.0
     }
    ]
   }
