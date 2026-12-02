@@ -6,13 +6,13 @@ on:
       - main
       - master
   schedule:
-    # Chạy lúc 19:00 VN (12:00 UTC) — sau khi thị trường đóng cửa vài tiếng, dữ liệu ổn định
-    # Spread 19:00-20:00 VN để tránh GitHub Actions bỏ qua
-    - cron: '0 12 * * 1-5'   # 19:00 VN
-    - cron: '15 12 * * 1-5'  # 19:15 VN
-    - cron: '30 12 * * 1-5'  # 19:30 VN
-    - cron: '45 12 * * 1-5'  # 19:45 VN
-    - cron: '0 13 * * 1-5'   # 20:00 VN
+    # Chạy lúc 15:30 VN (08:30 UTC) — sau khi HOSE (14:45) và HNX/UPCoM (15:00) đóng cửa
+    # Spread 15:30-16:30 VN để tránh GitHub Actions bỏ qua/trễ một lượt cron
+    - cron: '30 8 * * 1-5'   # 15:30 VN
+    - cron: '45 8 * * 1-5'   # 15:45 VN
+    - cron: '0 9 * * 1-5'    # 16:00 VN
+    - cron: '15 9 * * 1-5'   # 16:15 VN
+    - cron: '30 9 * * 1-5'   # 16:30 VN
   workflow_dispatch:
     inputs:
       force_run:
