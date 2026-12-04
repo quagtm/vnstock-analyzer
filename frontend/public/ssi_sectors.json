@@ -1,7 +1,7 @@
 {
  "source": "SSI MCP (marketdata_list_icb_industry, research_get_ssi100_industry_assessment)",
- "as_of": "2026-12-03T09:41:56Z",
- "built_at": "2026-12-03T09:43:58Z",
+ "as_of": "2026-12-04T09:41:34Z",
+ "built_at": "2026-12-04T09:43:00Z",
  "exchanges": [
   "VNINDEX",
   "HOHAUP",
@@ -395,7 +395,7 @@
     }
    },
    "assessment": {
-    "title": "Hóa chất",
+    "title": "Hóa chất",
     "text": "Thuế xuất khẩu phốt pho vàng sẽ tăng từ mức 5% hiện tại lên 10% từ 2026 và 15% từ 2027. Điều này làm giảm mức cạnh tranh của phốt pho vàng Việt Nam so với Kazakhstan, vốn không áp thuế xuất khẩu lên mặt hàng này. Những doanh nghiệp tự chủ được nguồn quặng giá thành thấp vẫn có thể duy trì tăng trưởng nhờ tăng sản lượng kinh doanh. Tuy nhiên gần đây nhà nước siết chặt việc cấp giấy phép khai thác quặng, làm giảm nguồn cung quặng và làm tăng giá thành sản xuất cho các công ty phốt pho vàng."
    }
   },
@@ -513,7 +513,7 @@
    },
    "assessment": {
     "title": "Bán lẻ",
-    "text": "Việc bỏ thuế khoán từ 2026 dự kiến sẽ gia tăng áp lực thuế và áp lực tuân thủ các thủ tục hành chính lên cửa hàng truyền thống, giúp thu hẹp chênh lệch giá giữa thương mại truyền thống và thương mại hiện đại. Các chuỗi siêu thị hiện đại (Winmart, BHX...) dự kiến hưởng lợi từ việc thay đổi chính sách này. Ngoài ra, minh bạch hóa nguồn gốc sản phẩm cũng góp phần giúp kênh thương mại hiện đại gia tăng thị phần."
+    "text": "Việc bỏ thuế khoán từ 2026 dự kiến sẽ gia tăng áp lực thuế và áp lực tuân thủ các thủ tục hành chính lên cửa hàng truyền thống, giúp thu hẹp chênh lệch giá giữa thương mại truyền thống và thương mại hiện đại. Các chuỗi siêu thị hiện đại (Winmart, BHX...) dự kiến hưởng lợi từ việc thay đối chính sách này. Ngoài ra, minh bạch hóa nguồn gốc sản phẩm cũng góp phần giúp kênh thương mại hiện đại gia tăng thị phần."
    }
   },
   {
