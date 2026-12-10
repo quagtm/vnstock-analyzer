@@ -2131,3 +2131,30 @@ body {
 .smc-guide-badge.ob { background: rgba(167,139,250,0.2); color: #c4b5fd; }
 .smc-guide-badge.fvg { background: rgba(242,54,69,0.2); color: #ff4d6d; }
 
+
+/* ── SmartMCDX ─────────────────────────────────────────────── */
+.mcdx-badge {
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+.mcdx-ok {
+    background: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+}
+.mcdx-wait {
+    background: rgba(148, 163, 184, 0.12);
+    color: #94a3b8;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+}
+.swing-card-dim {
+    opacity: 0.6;
+}
+.scr-tag-mcdx {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+}
