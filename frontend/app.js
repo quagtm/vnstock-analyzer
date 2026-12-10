@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const _tasCharts = {};
 
     window.switchTASTab = function(tab) {
-        ['score','price','macd','stoch'].forEach(t => {
+        ['score','price','macd','stoch','mcdx'].forEach(t => {
             const panel = document.getElementById(`tas-chart-${t}`);
             const btn   = document.getElementById(`tab-tas-${t}`);
             if (panel) panel.style.display = t === tab ? 'block' : 'none';
@@ -388,8 +388,61 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         }
+
+        renderMCDXChart(history, labels);
     }
 
+    // ── Chart 5: SmartMCDX (Tạo lập / Đầu cơ / Nhỏ lẻ) ──────────────
+    function renderMCDXChart(history, labels) {
+        const cv = document.getElementById('tas-mcdx-chart');
+        const tabBtn = document.getElementById('tab-tas-mcdx');
+        const hasData = history.some(h => h.mcdx_banker != null);
+        if (tabBtn) tabBtn.style.display = hasData ? '' : 'none';
+        if (!cv || !hasData) return;
+        // Cột chồng: Tạo lập (đỏ) + Đầu cơ phần vượt Tạo lập (vàng) + Nhỏ lẻ (xanh) = 20
+        const banker = history.map(h => h.mcdx_banker ?? null);
+        const hotExtra = history.map(h => h.mcdx_hot == null ? null : Math.max(0, h.mcdx_hot - (h.mcdx_banker || 0)));
+        const retail = history.map(h => h.mcdx_retail ?? null);
+        const bankerMA = history.map(h => h.mcdx_banker_ma ?? null);
+        const d = _chartDefaults('SmartMCDX');
+        _tasCharts['mcdx'] = new Chart(cv, {
+            type: 'bar',
+            data: {
+                labels,
+                datasets: [
+                    { label: 'Tạo lập (Banker)', data: banker, backgroundColor: 'rgba(239,68,68,0.85)', stack: 'm', order: 2 },
+                    { label: 'Đầu cơ (Hot Money)', data: hotExtra, backgroundColor: 'rgba(250,204,21,0.8)', stack: 'm', order: 2 },
+                    { label: 'Nhỏ lẻ (Retail)', data: retail, backgroundColor: 'rgba(34,197,94,0.45)', stack: 'm', order: 2 },
+                    { label: 'MA Tạo lập', data: bankerMA, type: 'line', borderColor: '#f8fafc', borderWidth: 1.5,
+                      pointRadius: 0, fill: false, tension: 0.3, order: 1 },
+                ]
+            },
+            options: {
+                ...d,
+                scales: {
+                    x: { ...d.scales.x, stacked: true },
+                    y: { ...d.scales.y, stacked: true, min: 0, max: 20 }
+                },
+                plugins: { ...d.plugins, tooltip: { ...d.plugins.tooltip,
+                    callbacks: { label: c => `${c.dataset.label}: ${(c.dataset.label.startsWith('Đầu cơ')
+                        ? (history[c.dataIndex].mcdx_hot ?? 0) : (c.parsed.y ?? 0)).toFixed(1)}` } } }
+            }
+        });
+    }
+
+    // Mini histogram SmartMCDX cho thẻ tín hiệu (SVG, mỗi phiên 1 cột: đỏ = Tạo lập, vàng = Đầu cơ)
+    function mcdxSparkSVG(hist) {
+        if (!hist || !hist.length) return '';
+        const W = 4, G = 1, H = 22, n = hist.length;
+        const bars = hist.map(([b, h], i) => {
+            const x = i * (W + G);
+            const hh = Math.max(b, h) / 20 * H, bh = b / 20 * H;
+            return `<rect x="${x}" y="0" width="${W}" height="${H}" fill="rgba(34,197,94,0.25)"/>` +
+                   `<rect x="${x}" y="${(H - hh).toFixed(1)}" width="${W}" height="${hh.toFixed(1)}" fill="#facc15"/>` +
+                   `<rect x="${x}" y="${(H - bh).toFixed(1)}" width="${W}" height="${bh.toFixed(1)}" fill="#ef4444"/>`;
+        }).join('');
+        return `<svg width="${n * (W + G)}" height="${H}" viewBox="0 0 ${n * (W + G)} ${H}" style="display:block">${bars}</svg>`;
+    }
 
     // Helper: format số có dấu phẩy ngăn hàng nghìn
     function fmt(n, decimals = 0) {
@@ -488,68 +541,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 this.value = '';
             };
         }
-    }
-
-    function renderTASChart(history) {
-        const canvas = document.getElementById('tas-history-chart');
-        if (!canvas || !history || history.length < 2) return;
-
-        if (tasChartInstance) {
-            tasChartInstance.destroy();
-        }
-
-        const labels = history.map(h => {
-            const dateStr = h.date;
-            if(dateStr.startsWith('D')) return dateStr;
-            const parts = dateStr.split('-');
-            if(parts.length >= 3) return parts[2] + '/' + parts[1];
-            return dateStr;
-        });
-        const scores = history.map(h => h.score);
-
-        tasChartInstance = new Chart(canvas, {
-            type: 'line',
-            data: {
-                labels: labels,
-                datasets: [{
-                    label: 'TAS Score',
-                    data: scores,
-                    borderColor: '#4f8ef7',
-                    backgroundColor: 'rgba(79, 142, 247, 0.1)',
-                    borderWidth: 2,
-                    pointBackgroundColor: scores.map(s => s >= 34 ? '#4ade80' : s >= 0 ? '#a3e635' : s >= -33 ? '#fb923c' : '#f87171'),
-                    pointRadius: 4,
-                    fill: true,
-                    tension: 0.4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                return `Score: ${context.parsed.y}`;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        grid: { color: 'rgba(255,255,255,0.05)' },
-                        ticks: { color: 'rgba(255,255,255,0.6)' }
-                    },
-                    y: {
-                        min: -100,
-                        max: 100,
-                        grid: { color: 'rgba(255,255,255,0.1)' },
-                        ticks: { color: 'rgba(255,255,255,0.6)' }
-                    }
-                }
-            }
-        });
     }
 
     // ─── TAS Renderer ────────────────────────────────────────────────
@@ -844,6 +835,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const sellList = swingData.sell_today || [];
 
         if (buyCountEl)  buyCountEl.textContent  = buyList.length;
+        const confEl = document.getElementById('swing-buy-mcdx-count');
+        const hasMcdx = buyList.some(s => s.mcdx_banker != null);
+        if (confEl) {
+            const nConf = swingData.buy_confirmed_count ?? buyList.filter(s => s.mcdx_ok).length;
+            confEl.innerHTML = hasMcdx ? `Đạt QW + MCDX: <strong style="color:#ef4444">${nConf}</strong>` : '';
+        }
         if (sellCountEl) sellCountEl.textContent = sellList.length;
 
         if (statsEl && swingData.total) {
@@ -858,12 +855,22 @@ document.addEventListener('DOMContentLoaded', () => {
             buyContainer.innerHTML = buyList.map(s => {
                 const chgColor = s.change_pc >= 0 ? '#10e89a' : '#ff4d6d';
                 const chgSign  = s.change_pc >= 0 ? '+' : '';
+                const hasM = s.mcdx_banker != null;
+                const mTitle = hasM ? ` | SmartMCDX: Tạo lập ${s.mcdx_banker} (MA ${s.mcdx_banker_ma}), Đầu cơ ${s.mcdx_hot} — ${s.mcdx_status}` : '';
+                const mBadge = !hasM ? '' : (s.mcdx_ok
+                    ? `<span class="mcdx-badge mcdx-ok">MCDX ✓</span>`
+                    : `<span class="mcdx-badge mcdx-wait">Chờ MCDX</span>`);
                 return `
-                    <div class="swing-card swing-buy-card" title="Giá: ${fmt(s.price)}đ | SL: ${fmt(s.tsl)}đ | ${s.sector}">
+                    <div class="swing-card swing-buy-card${hasM && !s.mcdx_ok ? ' swing-card-dim' : ''}" title="Giá: ${fmt(s.price)}đ | SL: ${fmt(s.tsl)}đ | ${s.sector}${mTitle}">
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
                             <span class="swing-sym">${s.ticker}</span>
+                            ${mBadge}
                             <span style="color:${chgColor};font-size:0.75rem;font-weight:600">${chgSign}${s.change_pc}%</span>
                         </div>
+                        ${hasM ? `<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-top:4px">
+                            ${mcdxSparkSVG(s.mcdx_hist)}
+                            <span style="font-size:0.7rem;color:#fca5a5;white-space:nowrap" title="Tạo lập (Banker), thang 0-20">TL ${s.mcdx_banker}</span>
+                        </div>` : ''}
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px;font-size:0.75rem;color:#94a3b8">
                             <span>SL: <strong style="color:#e2e8f0">${fmt(s.tsl)}</strong></span>
                             <button class="btn-add-wl-quick" onclick="window.addWatchlistFromSwing && window.addWatchlistFromSwing('${s.ticker}', ${s.price}, ${s.tsl})" title="Thêm vào Khuyến nghị">

@@ -176,6 +176,10 @@
                 filters.signal = 'swing_buy';
                 if (sig) sig.value = 'swing_buy';
                 break;
+            case 'swing_buy_mcdx':
+                filters.signal = 'swing_buy_mcdx';
+                if (sig) sig.value = 'swing_buy_mcdx';
+                break;
             case 'strong_leader':
                 filters.signal = 'is_strong';
                 filters.volume = 'val_20b';
@@ -258,6 +262,9 @@
 
             // Signal
             if (filters.signal === 'swing_buy' && !s.swing_buy) return false;
+            if (filters.signal === 'swing_buy_mcdx' && !(s.swing_buy && s.mcdx_ok)) return false;
+            if (filters.signal === 'mcdx_ok' && !s.mcdx_ok) return false;
+            if (filters.signal === 'mcdx_strong' && !((s.mcdx_banker || 0) >= 10)) return false;
             if (filters.signal === 'swing_sell' && !s.swing_sell) return false;
             if (filters.signal === 'uptrend' && s.swing_trend !== 'BUY') return false;
             if (filters.signal === 'is_strong' && !s.is_strong) return false;
@@ -330,7 +337,9 @@
 
             // Badges
             let tagsHtml = '';
-            if (s.swing_buy) {
+            if (s.swing_buy && s.mcdx_ok) {
+                tagsHtml += `<span class="scr-tag scr-tag-buy" title="Tín hiệu QW + SmartMCDX xác nhận">🟢 MUA QW + MCDX</span>`;
+            } else if (s.swing_buy) {
                 tagsHtml += `<span class="scr-tag scr-tag-buy">🟢 MUA QW</span>`;
             } else if (s.swing_sell) {
                 tagsHtml += `<span class="scr-tag scr-tag-sell">🔴 BÁN QW</span>`;
@@ -338,6 +347,9 @@
                 tagsHtml += `<span class="scr-tag scr-tag-trend">🚀 Uptrend</span>`;
             }
 
+            if (s.mcdx_banker != null && s.mcdx_banker >= 5) {
+                tagsHtml += `<span class="scr-tag scr-tag-mcdx" title="SmartMCDX: ${s.mcdx_status || ''} | Tạo lập ${s.mcdx_banker} / MA ${s.mcdx_banker_ma} | Đầu cơ ${s.mcdx_hot}">💰 TL ${s.mcdx_banker}${s.mcdx_ok ? '↑' : '↓'}</span>`;
+            }
             if (s.is_strong) {
                 tagsHtml += `<span class="scr-tag scr-tag-strong" title="Giá > MA20 > MA50 > MA200">💪 Siêu Khỏe</span>`;
             }

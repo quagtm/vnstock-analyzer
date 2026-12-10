@@ -35,6 +35,7 @@ from openai import OpenAI
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import market_rules  # bộ rule luận giải nhận định thị trường
+import mcdx  # SmartMCDX: dòng tiền Tạo lập / Đầu cơ / Nhỏ lẻ
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -475,6 +476,18 @@ def find_sr_zones(df, close, window=5, n_zones=6):
 # ══════════════════════════════════════════════════════════════════
 #  HISTORICAL TAS (rolling 20 phiên — zero extra API calls)
 # ══════════════════════════════════════════════════════════════════
+def _mcdx_row(mcdx_df, i):
+    """Giá trị SmartMCDX tại vị trí i (âm, tính từ cuối) cho lịch sử chỉ số."""
+    if mcdx_df is None:
+        return {}
+    r = mcdx_df.iloc[i]
+    out = {}
+    for k in ('banker', 'hot', 'retail', 'banker_ma'):
+        v = r[k]
+        out['mcdx_' + k] = round(float(v), 2) if pd.notna(v) else None
+    return out
+
+
 def compute_tas_history_fast(df, n=50):
     """Tính TAS score cho N phiên gần nhất từ df đã có indicators.
     Mỗi record bao gồm giá OHLCV + các chỉ báo để frontend vẽ biểu đồ."""
@@ -482,6 +495,10 @@ def compute_tas_history_fast(df, n=50):
     if df is None or len(df) < 25:
         return history
     vol_ma20 = df['volume'].rolling(20).mean()
+    try:
+        mcdx_df = mcdx.compute_mcdx_series(df['close'].values)
+    except Exception:
+        mcdx_df = None
 
     start_idx = max(-n, -len(df))
     for i in range(start_idx, 0):
@@ -539,6 +556,7 @@ def compute_tas_history_fast(df, n=50):
                 'stoch_k':  _s('stoch_k'),
                 'stoch_d':  _s('stoch_d'),
                 'bb_pct':   _s('bb_pct'),
+                **_mcdx_row(mcdx_df, i),
             })
         except Exception:
             continue
@@ -2131,6 +2149,7 @@ def enrich_raw_stocks_with_breadth(raw_stocks):
     date_above20 = defaultdict(int)
     date_total20 = defaultdict(int)
     close_by_sym = {}
+    mcdx_hist_by_sym = {}
     
     with concurrent.futures.ThreadPoolExecutor(max_workers=20) as executor:
         futures = {executor.submit(fetch_historical_vndirect, sym, start_ts, end_ts): sym for sym in symbols}
@@ -2269,6 +2288,18 @@ def enrich_raw_stocks_with_breadth(raw_stocks):
                     raw_stocks[sym]['swing_sell'] = bool(sell_today)
                     raw_stocks[sym]['swing_trend'] = 'BUY' if avn_state == 1 else 'SELL'
                     raw_stocks[sym]['swing_tsl'] = round(float(tsl_val), 1)
+
+                # ── SmartMCDX: dòng tiền Tạo lập / Đầu cơ / Nhỏ lẻ ──
+                try:
+                    _mc = mcdx.mcdx_snapshot(closes)
+                except Exception:
+                    _mc = None
+                if _mc:
+                    mcdx_hist_by_sym[sym] = _mc.pop('mcdx_hist')
+                    raw_stocks[sym].update(_mc)
+                # Tiêu chuẩn MUA kết hợp: tín hiệu QW + MCDX xác nhận
+                raw_stocks[sym]['swing_buy_mcdx'] = bool(
+                    raw_stocks[sym].get('swing_buy') and raw_stocks[sym].get('mcdx_ok'))
                 
                 # Tính A/D daily từ daily returns
                 if len(timestamps) == len(closes) and len(closes) >= 2:
@@ -2320,8 +2351,15 @@ def enrich_raw_stocks_with_breadth(raw_stocks):
             'change_pc': round(info.get('change_pc', 0), 2),
             'sector': info.get('sector', 'Khác'),
             'is_strong': info.get('is_strong', False),
-            'is_uptrend': info.get('is_uptrend', False)
+            'is_uptrend': info.get('is_uptrend', False),
+            'mcdx_banker': info.get('mcdx_banker'),
+            'mcdx_hot': info.get('mcdx_hot'),
+            'mcdx_banker_ma': info.get('mcdx_banker_ma'),
+            'mcdx_status': info.get('mcdx_status'),
+            'mcdx_ok': bool(info.get('mcdx_ok')),
         }
+        if info.get('swing_buy') or info.get('swing_sell'):
+            item['mcdx_hist'] = mcdx_hist_by_sym.get(sym, [])
         if info.get('swing_buy'):
             buy_signals.append(item)
         elif info.get('swing_sell'):
@@ -2329,11 +2367,14 @@ def enrich_raw_stocks_with_breadth(raw_stocks):
         elif info.get('swing_trend') == 'BUY':
             uptrend_signals.append(item)
             
-    buy_signals.sort(key=lambda x: x['change_pc'], reverse=True)
+    # Tiêu chuẩn MUA: mã đạt cả QW + MCDX xếp trước, trong nhóm xếp theo Banker rồi % tăng
+    buy_signals.sort(key=lambda x: (x['mcdx_ok'], x['mcdx_banker'] or 0, x['change_pc']), reverse=True)
     sell_signals.sort(key=lambda x: x['change_pc'])
     
     swing_signals = {
         'buy_today': buy_signals,
+        'buy_confirmed_count': sum(1 for x in buy_signals if x['mcdx_ok']),
+        'mcdx_rule': {'banker_min': mcdx.MCDX_BANKER_MIN, 'banker_ma_len': mcdx.BANKER_MA_LEN},
         'sell_today': sell_signals,
         'uptrend_count': len(uptrend_signals) + len(buy_signals),
         'downtrend_count': len(raw_stocks) - (len(uptrend_signals) + len(buy_signals)),
@@ -2349,6 +2390,7 @@ def enrich_raw_stocks_with_breadth(raw_stocks):
     BREADTH_EXTRA['sector_series'] = market_rules.build_sector_series(
         close_by_sym, {s: raw_stocks[s].get('sector') for s in close_by_sym})
 
+    print(f"[MCDX] {swing_signals['buy_confirmed_count']}/{len(buy_signals)} tín hiệu MUA QW đạt tiêu chuẩn MCDX")
     print(f"[SWING] Signals today: {len(buy_signals)} BUY | {len(sell_signals)} SELL | {swing_signals['uptrend_count']}/{len(raw_stocks)} in Uptrend")
     print(f"[BREADTH] A/D Line: {len(ad_history)} phiên computed")
     return raw_stocks, ad_history, swing_signals
