@@ -82,6 +82,11 @@
                 <i class='bx bx-star'></i>
                 <span>Khuyến nghị</span>
             </div>
+            <!-- Nhận định Tab -->
+            <div class="nav-item reports-nav-item" id="btn-open-reports" title="Nhận định">
+                <i class='bx bx-news'></i>
+                <span>Nhận định</span>
+            </div>
             <div class="sidebar-footer">
                 <p>Updated: <span id="update-date">...</span></p>
                 <p class="credit">© Whatif Investment — Powered by DeepSeek & Vnstock</p>
@@ -567,6 +572,16 @@
         </div>
     </div>
 
+    <!-- ── Nhận định Panel ── -->
+    <div id="reports-overlay" class="watchlist-overlay" style="display:none;"></div>
+    <div id="reports-panel" class="watchlist-panel reports-panel" style="display:none;">
+        <div class="watchlist-header">
+            <span><i class='bx bx-news'></i> Nhận định thị trường</span>
+            <button id="btn-close-reports" class="btn-icon"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="watchlist-body" id="rpt-body"></div>
+    </div>
+
     <!-- ── Smart Screener Panel ── -->
     <div id="screener-overlay" class="screener-overlay" style="display:none;"></div>
     <div id="screener-panel" class="screener-panel" style="display:none;">
@@ -697,5 +712,6 @@
 
     <script src="watchlist.js"></script>
     <script src="screener.js"></script>
+    <script src="reports.js?v=20261217"></script>
 </body>
 </html>

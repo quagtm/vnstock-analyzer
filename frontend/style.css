@@ -2131,3 +2131,32 @@ body {
 .smc-guide-badge.ob { background: rgba(167,139,250,0.2); color: #c4b5fd; }
 .smc-guide-badge.fvg { background: rgba(242,54,69,0.2); color: #ff4d6d; }
 
+
+/* ══════════════════════════════════════════
+   NHẬN ĐỊNH (REPORTS) PANEL
+   ══════════════════════════════════════════ */
+.reports-nav-item { display:flex; align-items:center; gap:10px; padding:10px 16px; margin:4px 8px; border-radius:10px; cursor:pointer; color:#94a3b8; font-size:0.88rem; transition:background .2s,color .2s; border:1px solid rgba(255,255,255,0.06); }
+.reports-nav-item:hover { background:rgba(255,255,255,0.08); color:#fff; }
+.reports-nav-item i { font-size:1.1rem; color:#38bdf8; }
+.reports-panel { border-left-color: rgba(56,189,248,0.45); }
+.reports-panel .watchlist-header { background:linear-gradient(90deg, rgba(56,189,248,0.18) 0%, rgba(30,38,54,0.6) 100%); border-bottom-color:rgba(56,189,248,0.25); }
+.reports-panel .watchlist-header i { color:#38bdf8; }
+.rpt-muted { color:#64748b; text-align:center; padding:24px; }
+.rpt-card { display:flex; gap:16px; padding:12px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); cursor:pointer; transition:border-color .2s, background .2s; }
+.rpt-card:hover { border-color:rgba(56,189,248,0.5); background:rgba(56,189,248,0.06); }
+.rpt-thumb { width:120px; height:150px; object-fit:cover; object-position:top; border-radius:8px; flex-shrink:0; }
+.rpt-meta { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.rpt-date { color:#94a3b8; font-size:0.82rem; }
+.rpt-tag { display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:rgba(56,189,248,0.12); color:#7dd3fc; font-size:0.72rem; }
+.rpt-title { color:#fff; font-weight:700; font-size:1rem; line-height:1.35; }
+.rpt-sum { color:#cbd5e1; font-size:0.88rem; line-height:1.5; }
+.rpt-back { align-self:flex-start; background:none; border:1px solid rgba(255,255,255,0.12); color:#cbd5e1; border-radius:8px; padding:6px 12px; cursor:pointer; font-size:0.85rem; }
+.rpt-back:hover { color:#fff; border-color:rgba(56,189,248,0.5); }
+.rpt-h { color:#fff; font-size:1.25rem; margin:0; line-height:1.35; }
+.rpt-poster { width:100%; max-width:540px; display:block; margin:0 auto; border-radius:10px; border:1px solid rgba(255,255,255,0.08); }
+.rpt-article { color:#e2e8f0; font-size:0.95rem; line-height:1.65; }
+.rpt-article h3 { color:#7dd3fc; font-size:1rem; margin:18px 0 6px; }
+.rpt-article ul { padding-left:20px; margin:6px 0; }
+.rpt-article li { margin-bottom:4px; }
+.rpt-article p { margin:8px 0; }
+@media (max-width: 600px) { .rpt-thumb { width:84px; height:105px; } }
