@@ -1,226 +1,226 @@
 {
  "source": "SSI MCP (marketdata_list_top_stocks)",
- "as_of": "2026-12-16T09:32:26Z",
- "built_at": "2026-12-16T09:32:42Z",
+ "as_of": "2026-12-17T09:32:35Z",
+ "built_at": "2026-12-17T09:32:51Z",
  "range": "1d",
- "to_date": "16/12/2026",
+ "to_date": "17/12/2026",
  "note": "range=1d: SSI gộp 2 ngày dương lịch (toDate-1 và toDate)",
  "exchanges": {
   "HOSE": {
    "gainers": [
     {
-     "symbol": "PNJ",
-     "change": 950.0,
-     "change_pct": 6.99,
-     "avg_volume": 13322600.0,
-     "avg_value": 186910582500.0
-    },
-    {
      "symbol": "VRC",
-     "change": 570.0,
+     "change": 610.0,
      "change_pct": 6.96,
-     "avg_volume": 14200.0,
-     "avg_value": 118099000.0
+     "avg_volume": 92100.0,
+     "avg_value": 857307000.0
     },
     {
-     "symbol": "HII",
-     "change": 490.0,
-     "change_pct": 6.94,
-     "avg_volume": 143450.0,
-     "avg_value": 1039554000.0
+     "symbol": "HHS",
+     "change": 530.0,
+     "change_pct": 6.95,
+     "avg_volume": 2100350.0,
+     "avg_value": 16909865500.0
     },
     {
-     "symbol": "PIT",
-     "change": 510.0,
-     "change_pct": 6.91,
-     "avg_volume": 500.0,
-     "avg_value": 3741000.0
-    },
-    {
-     "symbol": "GEE",
-     "change": 4100.0,
-     "change_pct": 6.9,
-     "avg_volume": 1491050.0,
-     "avg_value": 91629715000.0
-    },
-    {
-     "symbol": "HSL",
-     "change": 220.0,
-     "change_pct": 6.88,
-     "avg_volume": 1096850.0,
-     "avg_value": 3644174000.0
-    },
-    {
-     "symbol": "STK",
-     "change": 470.0,
-     "change_pct": 6.88,
-     "avg_volume": 97350.0,
-     "avg_value": 672585500.0
-    },
-    {
-     "symbol": "VVS",
-     "change": 4000.0,
-     "change_pct": 6.88,
-     "avg_volume": 213000.0,
-     "avg_value": 12427895000.0
+     "symbol": "TVT",
+     "change": 1000.0,
+     "change_pct": 6.85,
+     "avg_volume": 100.0,
+     "avg_value": 1510000.0
     },
     {
      "symbol": "CSV",
-     "change": 1400.0,
-     "change_pct": 6.81,
-     "avg_volume": 661550.0,
-     "avg_value": 14049992500.0
+     "change": 1500.0,
+     "change_pct": 6.83,
+     "avg_volume": 1462000.0,
+     "avg_value": 32917277500.0
     },
     {
-     "symbol": "EVG",
-     "change": 190.0,
-     "change_pct": 6.69,
-     "avg_volume": 623950.0,
-     "avg_value": 1812686000.0
+     "symbol": "DAH",
+     "change": 230.0,
+     "change_pct": 6.82,
+     "avg_volume": 760100.0,
+     "avg_value": 2705707500.0
+    },
+    {
+     "symbol": "VPG",
+     "change": 60.0,
+     "change_pct": 6.82,
+     "avg_volume": 229500.0,
+     "avg_value": 211692000.0
+    },
+    {
+     "symbol": "TDG",
+     "change": 150.0,
+     "change_pct": 6.73,
+     "avg_volume": 117400.0,
+     "avg_value": 265376500.0
+    },
+    {
+     "symbol": "PAC",
+     "change": 900.0,
+     "change_pct": 6.72,
+     "avg_volume": 330300.0,
+     "avg_value": 4552720000.0
+    },
+    {
+     "symbol": "BVB",
+     "change": 700.0,
+     "change_pct": 6.67,
+     "avg_volume": 3663200.0,
+     "avg_value": 40176492500.0
+    },
+    {
+     "symbol": "KOS",
+     "change": 170.0,
+     "change_pct": 6.64,
+     "avg_volume": 1145000.0,
+     "avg_value": 2946726000.0
     }
    ],
    "losers": [
     {
+     "symbol": "VID",
+     "change": -300.0,
+     "change_pct": -6.98,
+     "avg_volume": 450.0,
+     "avg_value": 1815000.0
+    },
+    {
      "symbol": "SMA",
-     "change": -680.0,
-     "change_pct": -6.97,
-     "avg_volume": 150.0,
-     "avg_value": 1428500.0
-    },
-    {
-     "symbol": "BMJ",
-     "change": -610.0,
+     "change": -630.0,
      "change_pct": -6.95,
-     "avg_volume": 38650.0,
-     "avg_value": 325815500.0
+     "avg_volume": 150.0,
+     "avg_value": 1297500.0
     },
     {
-     "symbol": "HAS",
-     "change": -680.0,
+     "symbol": "SRC",
+     "change": -2350.0,
      "change_pct": -6.94,
-     "avg_volume": 4300.0,
-     "avg_value": 42605000.0
+     "avg_volume": 400.0,
+     "avg_value": 12717500.0
     },
     {
-     "symbol": "TMP",
-     "change": -3500.0,
-     "change_pct": -6.88,
-     "avg_volume": 350.0,
-     "avg_value": 17470000.0
-    },
-    {
-     "symbol": "SPM",
-     "change": -500.0,
-     "change_pct": -6.67,
-     "avg_volume": 300.0,
-     "avg_value": 2225000.0
+     "symbol": "TYA",
+     "change": -1250.0,
+     "change_pct": -6.94,
+     "avg_volume": 30650.0,
+     "avg_value": 525160000.0
     },
     {
      "symbol": "DCL",
-     "change": -750.0,
-     "change_pct": -6.64,
-     "avg_volume": 68500.0,
-     "avg_value": 736737500.0
+     "change": -730.0,
+     "change_pct": -6.92,
+     "avg_volume": 173050.0,
+     "avg_value": 1735668500.0
     },
     {
-     "symbol": "PLP",
-     "change": -130.0,
-     "change_pct": -6.28,
-     "avg_volume": 52250.0,
-     "avg_value": 105710500.0
+     "symbol": "ABR",
+     "change": -850.0,
+     "change_pct": -6.91,
+     "avg_volume": 5350.0,
+     "avg_value": 65170000.0
     },
     {
-     "symbol": "AST",
-     "change": -3400.0,
-     "change_pct": -5.98,
-     "avg_volume": 1800.0,
-     "avg_value": 96665000.0
+     "symbol": "HAS",
+     "change": -630.0,
+     "change_pct": -6.91,
+     "avg_volume": 550.0,
+     "avg_value": 5335500.0
     },
     {
-     "symbol": "GTA",
-     "change": -460.0,
-     "change_pct": -5.97,
-     "avg_volume": 100.0,
-     "avg_value": 747000.0
+     "symbol": "TMT",
+     "change": -590.0,
+     "change_pct": -6.1,
+     "avg_volume": 300.0,
+     "avg_value": 2757500.0
     },
     {
-     "symbol": "BMC",
-     "change": -500.0,
-     "change_pct": -5.95,
-     "avg_volume": 24350.0,
-     "avg_value": 195374000.0
+     "symbol": "CMG",
+     "change": -1400.0,
+     "change_pct": -5.91,
+     "avg_volume": 1779250.0,
+     "avg_value": 42230687500.0
+    },
+    {
+     "symbol": "BWE",
+     "change": -2350.0,
+     "change_pct": -5.59,
+     "avg_volume": 70200.0,
+     "avg_value": 2855290000.0
     }
    ],
    "hot": [
     {
      "symbol": "FPT",
-     "change": -950.0,
-     "change_pct": -1.95,
-     "avg_volume": 9641100.0,
-     "avg_value": 463908800000.0
-    },
-    {
-     "symbol": "VHM",
-     "change": -1000.0,
-     "change_pct": -1.72,
-     "avg_volume": 5595150.0,
-     "avg_value": 322790485000.0
+     "change": 0.0,
+     "change_pct": 0.0,
+     "avg_volume": 7384500.0,
+     "avg_value": 355372527500.0
     },
     {
      "symbol": "VIX",
-     "change": 200.0,
-     "change_pct": 1.68,
-     "avg_volume": 26249400.0,
-     "avg_value": 316322800000.0
+     "change": -150.0,
+     "change_pct": -1.24,
+     "avg_volume": 26027850.0,
+     "avg_value": 315095030000.0
     },
     {
-     "symbol": "HPG",
-     "change": -150.0,
-     "change_pct": -0.75,
-     "avg_volume": 13795800.0,
-     "avg_value": 275824435000.0
+     "symbol": "VHM",
+     "change": -1300.0,
+     "change_pct": -2.28,
+     "avg_volume": 5168150.0,
+     "avg_value": 292579455000.0
     },
     {
      "symbol": "VIC",
-     "change": 2500.0,
-     "change_pct": 1.04,
-     "avg_volume": 1105700.0,
-     "avg_value": 267738800000.0
-    },
-    {
-     "symbol": "GEX",
-     "change": 400.0,
-     "change_pct": 2.15,
-     "avg_volume": 11001050.0,
-     "avg_value": 207927097500.0
-    },
-    {
-     "symbol": "SSI",
-     "change": 0.0,
-     "change_pct": 0.0,
-     "avg_volume": 11041600.0,
-     "avg_value": 203910375000.0
-    },
-    {
-     "symbol": "VCB",
-     "change": -250.0,
-     "change_pct": -0.53,
-     "avg_volume": 4224200.0,
-     "avg_value": 200431930000.0
-    },
-    {
-     "symbol": "HDB",
-     "change": -200.0,
-     "change_pct": -0.96,
-     "avg_volume": 9052100.0,
-     "avg_value": 188040355000.0
+     "change": 300.0,
+     "change_pct": 0.12,
+     "avg_volume": 1137550.0,
+     "avg_value": 275783370000.0
     },
     {
      "symbol": "PNJ",
-     "change": 950.0,
-     "change_pct": 6.99,
-     "avg_volume": 13322600.0,
-     "avg_value": 186910582500.0
+     "change": 250.0,
+     "change_pct": 1.72,
+     "avg_volume": 18394450.0,
+     "avg_value": 271370987500.0
+    },
+    {
+     "symbol": "HPG",
+     "change": 0.0,
+     "change_pct": 0.0,
+     "avg_volume": 11454900.0,
+     "avg_value": 228829315000.0
+    },
+    {
+     "symbol": "GEX",
+     "change": 0.0,
+     "change_pct": 0.0,
+     "avg_volume": 11438950.0,
+     "avg_value": 217872252500.0
+    },
+    {
+     "symbol": "TCB",
+     "change": -350.0,
+     "change_pct": -1.69,
+     "avg_volume": 10107900.0,
+     "avg_value": 208982535000.0
+    },
+    {
+     "symbol": "VCB",
+     "change": -400.0,
+     "change_pct": -0.85,
+     "avg_volume": 4190750.0,
+     "avg_value": 197886792500.0
+    },
+    {
+     "symbol": "VPB",
+     "change": 0.0,
+     "change_pct": 0.0,
+     "avg_volume": 8796750.0,
+     "avg_value": 175958062500.0
     }
    ]
   },
@@ -228,217 +228,217 @@
    "gainers": [
     {
      "symbol": "THD",
-     "change": 4600.0,
-     "change_pct": 9.98,
-     "avg_volume": 84700.0,
-     "avg_value": 4393525000.0
-    },
-    {
-     "symbol": "NVB",
-     "change": 1500.0,
-     "change_pct": 9.68,
-     "avg_volume": 2914250.0,
-     "avg_value": 48468085000.0
+     "change": 5000.0,
+     "change_pct": 9.86,
+     "avg_volume": 36950.0,
+     "avg_value": 1958960000.0
     },
     {
      "symbol": "L14",
-     "change": 1500.0,
-     "change_pct": 9.43,
-     "avg_volume": 222150.0,
-     "avg_value": 3633195000.0
+     "change": 1700.0,
+     "change_pct": 9.77,
+     "avg_volume": 448400.0,
+     "avg_value": 8290455000.0
     },
     {
-     "symbol": "SHN",
-     "change": 500.0,
-     "change_pct": 9.43,
-     "avg_volume": 51950.0,
-     "avg_value": 293755000.0
-    },
-    {
-     "symbol": "PIC",
-     "change": 1500.0,
-     "change_pct": 9.15,
-     "avg_volume": 3000.0,
-     "avg_value": 48805000.0
-    },
-    {
-     "symbol": "EVS",
-     "change": 400.0,
-     "change_pct": 8.7,
-     "avg_volume": 285250.0,
-     "avg_value": 1353990000.0
-    },
-    {
-     "symbol": "DST",
+     "symbol": "VTV",
      "change": 300.0,
-     "change_pct": 8.33,
-     "avg_volume": 659450.0,
-     "avg_value": 2460200000.0
+     "change_pct": 9.68,
+     "avg_volume": 532700.0,
+     "avg_value": 1657305000.0
     },
     {
-     "symbol": "TIG",
-     "change": 200.0,
-     "change_pct": 7.69,
-     "avg_volume": 5218850.0,
-     "avg_value": 14116980000.0
+     "symbol": "BAB",
+     "change": 1000.0,
+     "change_pct": 9.62,
+     "avg_volume": 41700.0,
+     "avg_value": 454195000.0
     },
     {
-     "symbol": "KKC",
-     "change": 400.0,
-     "change_pct": 6.78,
-     "avg_volume": 3150.0,
-     "avg_value": 18625000.0
+     "symbol": "PGT",
+     "change": 500.0,
+     "change_pct": 9.62,
+     "avg_volume": 650.0,
+     "avg_value": 3190000.0
     },
     {
-     "symbol": "TVC",
-     "change": 400.0,
-     "change_pct": 6.45,
-     "avg_volume": 3650.0,
-     "avg_value": 22710000.0
+     "symbol": "GLT",
+     "change": 1500.0,
+     "change_pct": 9.55,
+     "avg_volume": 2500.0,
+     "avg_value": 42305000.0
+    },
+    {
+     "symbol": "VIT",
+     "change": 2000.0,
+     "change_pct": 9.52,
+     "avg_volume": 550.0,
+     "avg_value": 11735000.0
+    },
+    {
+     "symbol": "VMC",
+     "change": 300.0,
+     "change_pct": 9.38,
+     "avg_volume": 2600.0,
+     "avg_value": 8800000.0
+    },
+    {
+     "symbol": "STC",
+     "change": 1000.0,
+     "change_pct": 9.01,
+     "avg_volume": 150.0,
+     "avg_value": 1715000.0
+    },
+    {
+     "symbol": "DAD",
+     "change": 1200.0,
+     "change_pct": 8.82,
+     "avg_volume": 450.0,
+     "avg_value": 6605000.0
     }
    ],
    "losers": [
     {
-     "symbol": "CAR",
-     "change": -9500.0,
-     "change_pct": -10.0,
+     "symbol": "CLM",
+     "change": -59400.0,
+     "change_pct": -71.74,
      "avg_volume": 7250.0,
-     "avg_value": 679480000.0
+     "avg_value": 457870000.0
     },
     {
-     "symbol": "KDM",
-     "change": -700.0,
-     "change_pct": -9.86,
-     "avg_volume": 19450.0,
-     "avg_value": 128255000.0
+     "symbol": "SMT",
+     "change": -900.0,
+     "change_pct": -10.0,
+     "avg_volume": 2100.0,
+     "avg_value": 17055000.0
     },
     {
-     "symbol": "SHE",
-     "change": -600.0,
-     "change_pct": -9.38,
-     "avg_volume": 1100.0,
-     "avg_value": 6750000.0
+     "symbol": "CAR",
+     "change": -8500.0,
+     "change_pct": -9.94,
+     "avg_volume": 1600.0,
+     "avg_value": 136375000.0
+    },
+    {
+     "symbol": "HHC",
+     "change": -7900.0,
+     "change_pct": -9.9,
+     "avg_volume": 150.0,
+     "avg_value": 11335000.0
+    },
+    {
+     "symbol": "L40",
+     "change": -2100.0,
+     "change_pct": -9.63,
+     "avg_volume": 202750.0,
+     "avg_value": 4300840000.0
+    },
+    {
+     "symbol": "TTH",
+     "change": -200.0,
+     "change_pct": -9.52,
+     "avg_volume": 440550.0,
+     "avg_value": 847185000.0
     },
     {
      "symbol": "C69",
-     "change": -1200.0,
-     "change_pct": -9.3,
-     "avg_volume": 88450.0,
-     "avg_value": 1073985000.0
+     "change": -1100.0,
+     "change_pct": -9.4,
+     "avg_volume": 159300.0,
+     "avg_value": 1849620000.0
     },
     {
-     "symbol": "VTV",
+     "symbol": "KDM",
+     "change": -600.0,
+     "change_pct": -9.38,
+     "avg_volume": 44800.0,
+     "avg_value": 268800000.0
+    },
+    {
+     "symbol": "NRC",
      "change": -300.0,
-     "change_pct": -8.82,
-     "avg_volume": 199850.0,
-     "avg_value": 649785000.0
+     "change_pct": -8.57,
+     "avg_volume": 955550.0,
+     "avg_value": 3171620000.0
     },
     {
-     "symbol": "DAD",
-     "change": -1300.0,
-     "change_pct": -8.72,
-     "avg_volume": 100.0,
-     "avg_value": 1425000.0
-    },
-    {
-     "symbol": "GLT",
-     "change": -1400.0,
-     "change_pct": -8.19,
-     "avg_volume": 450.0,
-     "avg_value": 7475000.0
-    },
-    {
-     "symbol": "PTI",
-     "change": -1000.0,
-     "change_pct": -6.94,
-     "avg_volume": 7100.0,
-     "avg_value": 95650000.0
-    },
-    {
-     "symbol": "VTC",
-     "change": -500.0,
-     "change_pct": -6.49,
-     "avg_volume": 900.0,
-     "avg_value": 6680000.0
-    },
-    {
-     "symbol": "VMC",
-     "change": -200.0,
-     "change_pct": -5.88,
-     "avg_volume": 2150.0,
-     "avg_value": 7190000.0
+     "symbol": "AMV",
+     "change": -100.0,
+     "change_pct": -8.33,
+     "avg_volume": 448150.0,
+     "avg_value": 525300000.0
     }
    ],
    "hot": [
     {
-     "symbol": "PVS",
-     "change": 300.0,
-     "change_pct": 1.12,
-     "avg_volume": 2896950.0,
-     "avg_value": 77329340000.0
-    },
-    {
-     "symbol": "SHS",
-     "change": 200.0,
-     "change_pct": 1.67,
-     "avg_volume": 4431350.0,
-     "avg_value": 53775830000.0
-    },
-    {
      "symbol": "NVB",
      "change": 1500.0,
-     "change_pct": 9.68,
-     "avg_volume": 2914250.0,
-     "avg_value": 48468085000.0
+     "change_pct": 8.82,
+     "avg_volume": 5933950.0,
+     "avg_value": 104708770000.0
+    },
+    {
+     "symbol": "PVS",
+     "change": -500.0,
+     "change_pct": -1.85,
+     "avg_volume": 2751900.0,
+     "avg_value": 73720260000.0
     },
     {
      "symbol": "IDC",
-     "change": -1000.0,
-     "change_pct": -2.73,
-     "avg_volume": 1276000.0,
-     "avg_value": 46126785000.0
+     "change": -100.0,
+     "change_pct": -0.28,
+     "avg_volume": 1637650.0,
+     "avg_value": 58053190000.0
+    },
+    {
+     "symbol": "SHS",
+     "change": -200.0,
+     "change_pct": -1.64,
+     "avg_volume": 3985750.0,
+     "avg_value": 48514830000.0
     },
     {
      "symbol": "CEO",
-     "change": 100.0,
-     "change_pct": 0.96,
-     "avg_volume": 4042350.0,
-     "avg_value": 42130360000.0
-    },
-    {
-     "symbol": "MBS",
-     "change": 100.0,
-     "change_pct": 0.68,
-     "avg_volume": 1613750.0,
-     "avg_value": 23592180000.0
-    },
-    {
-     "symbol": "VC3",
-     "change": -100.0,
-     "change_pct": -0.43,
-     "avg_volume": 983950.0,
-     "avg_value": 22694515000.0
-    },
-    {
-     "symbol": "TNG",
-     "change": -300.0,
-     "change_pct": -1.73,
-     "avg_volume": 1180950.0,
-     "avg_value": 19856235000.0
+     "change": 0.0,
+     "change_pct": 0.0,
+     "avg_volume": 3370700.0,
+     "avg_value": 35515580000.0
     },
     {
      "symbol": "TIG",
-     "change": 200.0,
-     "change_pct": 7.69,
-     "avg_volume": 5218850.0,
-     "avg_value": 14116980000.0
+     "change": -200.0,
+     "change_pct": -7.14,
+     "avg_volume": 7674700.0,
+     "avg_value": 21419105000.0
     },
     {
-     "symbol": "MST",
-     "change": -200.0,
-     "change_pct": -2.5,
-     "avg_volume": 1419450.0,
-     "avg_value": 11240280000.0
+     "symbol": "VC3",
+     "change": 100.0,
+     "change_pct": 0.43,
+     "avg_volume": 896500.0,
+     "avg_value": 20698895000.0
+    },
+    {
+     "symbol": "MBS",
+     "change": -100.0,
+     "change_pct": -0.68,
+     "avg_volume": 1352850.0,
+     "avg_value": 19835935000.0
+    },
+    {
+     "symbol": "VTZ",
+     "change": 300.0,
+     "change_pct": 1.52,
+     "avg_volume": 668050.0,
+     "avg_value": 13315410000.0
+    },
+    {
+     "symbol": "TNG",
+     "change": -400.0,
+     "change_pct": -2.35,
+     "avg_volume": 674050.0,
+     "avg_value": 11393860000.0
     }
    ]
   }
