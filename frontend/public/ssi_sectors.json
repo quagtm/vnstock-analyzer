@@ -1,7 +1,7 @@
 {
  "source": "SSI MCP (marketdata_list_icb_industry, research_get_ssi100_industry_assessment)",
- "as_of": "2026-12-18T09:31:35Z",
- "built_at": "2026-12-18T09:33:24Z",
+ "as_of": "2026-12-21T09:31:39Z",
+ "built_at": "2026-12-21T09:32:25Z",
  "exchanges": [
   "VNINDEX",
   "HOHAUP",
