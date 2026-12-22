@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-22-nhom-chung-khoan-bsi",
+    "date": "22/12/2026",
+    "title": "Nhóm chứng khoán: BSI khỏe nhất, canh mua 27.000 - 27.500",
+    "summary": "BSI là mã duy nhất trong 14 mã giữ Tín hiệu QW MUA, đang vượt đỉnh 27.500 trong phiên 22/12. Không mua đuổi giá trần. CTS, FTS, HCM, SSI chờ đóng cửa xác nhận.",
+    "tags": [
+      "Ngành",
+      "Chứng khoán",
+      "SMC"
+    ],
+    "poster": "public/reports/poster-nhom-chung-khoan-bsi-22-12-2026.png",
+    "body": "public/reports/2026-12-22-nhom-chung-khoan-bsi.md"
+  },
+  {
     "id": "2026-12-17-nvb-coc-tay-cam",
     "date": "17/12/2026",
     "title": "NVB: vượt vành cốc tay cầm 17.900",
