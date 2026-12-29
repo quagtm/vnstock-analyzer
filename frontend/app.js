@@ -52,9 +52,9 @@ document.addEventListener('DOMContentLoaded', () => {
         fetchData();
     }, 5 * 60 * 1000);
 
-    // ─── Index Snapshot Bar (topbar — 3 ô cố định) ───────────────
+    // ─── Index Snapshot Bar (topbar — 2 ô cố định) ───────────────
     function renderIndexSnapshot() {
-        const indices = ['VNINDEX', 'VN30', 'HNXINDEX'];
+        const indices = ['VNINDEX', 'VN30'];
         indices.forEach(sym => {
             const d = appData && appData[sym];
             const priceEl = document.getElementById(`snap-price-${sym}`);
