@@ -6,7 +6,7 @@ on:
       - main
       - master
   schedule:
-    # Chạy lúc 15:30 VN (08:30 UTC) — sau khi HOSE (14:45) và HNX/UPCoM (15:00) đóng cửa
+    # Chạy lúc 15:30 VN (08:30 UTC) — sau khi HOSE đóng cửa (14:45)
     # Spread 15:30-16:30 VN để tránh GitHub Actions bỏ qua/trễ một lượt cron
     - cron: '30 8 * * 1-5'   # 15:30 VN
     - cron: '45 8 * * 1-5'   # 15:45 VN

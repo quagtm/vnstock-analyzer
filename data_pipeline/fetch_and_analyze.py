@@ -2354,7 +2354,7 @@ def enrich_raw_stocks_with_breadth(raw_stocks):
     return raw_stocks, ad_history, swing_signals
 
 def main():
-    symbols = ["VNINDEX", "VN30", "VN100", "HNXINDEX"]
+    symbols = ["VNINDEX", "VN30", "VN100"]
     all_data = {}
 
     # ── Pre-fetch price boards cho từng index (3 calls, không lặp) ───
@@ -2363,7 +2363,6 @@ def main():
         "VNINDEX":  "VN100",   # dùng VN100 làm proxy (100 mã đại diện tốt)
         "VN30":     "VN30",
         "VN100":    "VN100",
-        "HNXINDEX": None,      # HNX — không cần price_board HOSE
     }
     # VN30/VN100 fallback (nếu API không lấy được group syms)
     VN30_FALLBACK = [
