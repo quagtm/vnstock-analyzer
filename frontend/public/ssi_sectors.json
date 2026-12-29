@@ -1,10 +1,9 @@
 {
  "source": "SSI MCP (marketdata_list_icb_industry, research_get_ssi100_industry_assessment)",
- "as_of": "2026-12-28T09:31:32Z",
- "built_at": "2026-12-28T09:32:41Z",
+ "as_of": "2026-12-29T09:31:27Z",
+ "built_at": "2026-12-29T09:32:39Z",
  "exchanges": [
-  "VNINDEX",
-  "HOHAUP"
+  "VNINDEX"
  ],
  "units": {
   "market_cap": "VND",
@@ -17,17 +16,17 @@
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 13.71713,
-     "pb": 2.90436,
-     "ps": 3.40096,
-     "eps": 6178.77097,
-     "roe": 0.26154,
-     "roa": 0.04573,
-     "market_cap": 2568130317639380.0,
+     "pe": 14.54297,
+     "pb": 3.07921,
+     "ps": 3.83158,
+     "eps": 6201.19598,
+     "roe": 0.26535,
+     "roa": 0.04622,
+     "market_cap": 2722743310528850.0,
      "sale_growth_rate": 8.11519,
-     "net_profit_margin": 0.17426,
-     "ev_to_ebitda": 18.65205,
-     "total_liabilities_to_equity": 4.90331,
+     "net_profit_margin": 0.17716,
+     "ev_to_ebitda": 30.49558,
+     "total_liabilities_to_equity": 4.82986,
      "close_index": 932.9
     }
    },
@@ -42,17 +41,17 @@
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 6.98564,
-     "pb": 1.14594,
-     "ps": 2.96182,
-     "eps": 3370.00956,
-     "roe": 0.17064,
-     "roa": 0.01539,
-     "market_cap": 2215428800059010.0,
+     "pe": 7.02894,
+     "pb": 1.15304,
+     "ps": 3.04142,
+     "eps": 3286.53139,
+     "roe": 0.16771,
+     "roa": 0.01512,
+     "market_cap": 2229160588977900.0,
      "sale_growth_rate": 0.0,
-     "net_profit_margin": 0.38573,
+     "net_profit_margin": 0.38123,
      "ev_to_ebitda": 0.0,
-     "total_liabilities_to_equity": 10.87242,
+     "total_liabilities_to_equity": 10.84664,
      "close_index": 532.24
     }
    },
@@ -67,17 +66,17 @@
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 11.31889,
-     "pb": 2.35023,
-     "ps": 2.3035,
-     "eps": 5006.42752,
-     "roe": 0.28785,
-     "roa": 0.15086,
-     "market_cap": 537227973426510.0,
+     "pe": 11.42392,
+     "pb": 2.37204,
+     "ps": 2.2847,
+     "eps": 5012.24265,
+     "roe": 0.28602,
+     "roa": 0.14981,
+     "market_cap": 542212932074070.0,
      "sale_growth_rate": 0.13632,
-     "net_profit_margin": 0.16618,
-     "ev_to_ebitda": 13.27925,
-     "total_liabilities_to_equity": 0.96278,
+     "net_profit_margin": 0.16492,
+     "ev_to_ebitda": 13.2591,
+     "total_liabilities_to_equity": 0.96336,
      "close_index": 446.66
     }
    },
@@ -92,17 +91,17 @@
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 12.08992,
-     "pb": 1.12241,
-     "ps": 4.6852,
-     "eps": 1354.64631,
-     "roe": 0.10132,
-     "roa": 0.04894,
-     "market_cap": 408105102954580.0,
+     "pe": 12.61912,
+     "pb": 1.16966,
+     "ps": 4.49979,
+     "eps": 1338.11104,
+     "roe": 0.10007,
+     "roa": 0.04756,
+     "market_cap": 425285838088610.0,
      "sale_growth_rate": 0.03618,
-     "net_profit_margin": 0.32211,
-     "ev_to_ebitda": 13.8788,
-     "total_liabilities_to_equity": 1.30605,
+     "net_profit_margin": 0.31367,
+     "ev_to_ebitda": 13.62395,
+     "total_liabilities_to_equity": 1.33733,
      "close_index": 220.86
     }
    },
@@ -112,47 +111,22 @@
    }
   },
   {
-   "icb_code": "5700",
-   "name": "Du lịch và Giải trí",
-   "primary_exchange": "VNINDEX",
-   "metrics": {
-    "VNINDEX": {
-     "pe": 32.16295,
-     "pb": 3.82826,
-     "ps": 5.00792,
-     "eps": 2159.92167,
-     "roe": 0.15925,
-     "roa": 0.03399,
-     "market_cap": 340585688761100.0,
-     "sale_growth_rate": 0.01475,
-     "net_profit_margin": 0.11676,
-     "ev_to_ebitda": 24.20929,
-     "total_liabilities_to_equity": 3.71178,
-     "close_index": 38.04
-    }
-   },
-   "assessment": {
-    "title": "Du lịch và Giải trí",
-    "text": "Nhu cầu ngành hàng không vẫn duy trì tăng trưởng ở mức 2 con số, đặc biệt cho nhu cầu du lịch và công tác quốc tế. Việc đưa vào hoạt động các sân bay mới (Long Thành, Gia Bình…) sẽ giúp các hãng hàng không có thêm không gian tăng trưởng trong thời gian tới. Tuy nhiên, giá dầu sẽ là yếu tố ảnh hưởng tiêu cực lên biên lợi nhuận của các hãng hàng không trong 2026. Ngoài ra ngành hàng không nội địa cũng bị ảnh hưởng tiêu cực khi cạnh tranh ngành tăng với sự gia nhập/mở rộng của các hãng như Sun Phu Quoc Air, Bamboo, Vietravel ảnh hưởng đến thị phần và giá vé của các doanh nghiệp chiếm thị phần lớn như HVN và VJC. Ngoài ra, nguồn cung xăng dầu máy bay cũng sẽ là yếu tố quyết định cho khả năng tăng trưởng về khách và đường bay của doanh nghiệp."
-   }
-  },
-  {
    "icb_code": "7500",
    "name": "Điện, nước & xăng dầu khí đốt",
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 7.98293,
-     "pb": 1.39815,
-     "ps": 1.7038,
-     "eps": 4761.1302,
-     "roe": 0.19869,
-     "roa": 0.11929,
-     "market_cap": 331767713558290.0,
+     "pe": 8.28225,
+     "pb": 1.45057,
+     "ps": 1.66409,
+     "eps": 4644.17625,
+     "roe": 0.19589,
+     "roa": 0.11727,
+     "market_cap": 344207295839340.0,
      "sale_growth_rate": 0.04153,
-     "net_profit_margin": 0.17156,
-     "ev_to_ebitda": 7.57509,
-     "total_liabilities_to_equity": 0.69351,
+     "net_profit_margin": 0.16859,
+     "ev_to_ebitda": 7.49077,
+     "total_liabilities_to_equity": 0.70447,
      "close_index": 673.0
     }
    },
@@ -162,22 +136,47 @@
    }
   },
   {
+   "icb_code": "5700",
+   "name": "Du lịch và Giải trí",
+   "primary_exchange": "VNINDEX",
+   "metrics": {
+    "VNINDEX": {
+     "pe": 32.30569,
+     "pb": 3.84525,
+     "ps": 5.18131,
+     "eps": 2172.10761,
+     "roe": 0.1541,
+     "roa": 0.03367,
+     "market_cap": 342097313698070.0,
+     "sale_growth_rate": 0.01475,
+     "net_profit_margin": 0.11814,
+     "ev_to_ebitda": 24.74156,
+     "total_liabilities_to_equity": 3.649,
+     "close_index": 38.04
+    }
+   },
+   "assessment": {
+    "title": "Du lịch và Giải trí",
+    "text": "Nhu cầu ngành hàng không vẫn duy trì tăng trưởng ở mức 2 con số, đặc biệt cho nhu cầu du lịch và công tác quốc tế. Việc đưa vào hoạt động các sân bay mới (Long Thành, Gia Bình…) sẽ giúp các hãng hàng không có thêm không gian tăng trưởng trong thời gian tới. Tuy nhiên, giá dầu sẽ là yếu tố ảnh hưởng tiêu cực lên biên lợi nhuận của các hãng hàng không trong 2026. Ngoài ra ngành hàng không nội địa cũng bị ảnh hưởng tiêu cực khi cạnh tranh ngành tăng với sự gia nhập/mở rộng của các hãng như Sun Phu Quoc Air, Bamboo, Vietravel ảnh hưởng đến thị phần và giá vé của các doanh nghiệp chiếm thị phần lớn như HVN và VJC. Ngoài ra, nguồn cung xăng dầu máy bay cũng sẽ là yếu tố quyết định cho khả năng tăng trưởng về khách và đường bay của doanh nghiệp."
+   }
+  },
+  {
    "icb_code": "5300",
    "name": "Bán lẻ",
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 11.58212,
-     "pb": 2.93507,
-     "ps": 0.63234,
-     "eps": 6170.48659,
-     "roe": 0.29488,
-     "roa": 0.1044,
-     "market_cap": 236021587670920.0,
+     "pe": 11.49477,
+     "pb": 2.91293,
+     "ps": 0.62347,
+     "eps": 6151.58387,
+     "roe": 0.29458,
+     "roa": 0.10398,
+     "market_cap": 234241439906770.0,
      "sale_growth_rate": 0.01522,
-     "net_profit_margin": 0.05478,
-     "ev_to_ebitda": 12.43301,
-     "total_liabilities_to_equity": 1.91103,
+     "net_profit_margin": 0.05452,
+     "ev_to_ebitda": 12.38613,
+     "total_liabilities_to_equity": 1.92608,
      "close_index": 1339.84
     }
    },
@@ -192,17 +191,17 @@
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 5.29273,
-     "pb": 0.85177,
-     "ps": 0.65997,
-     "eps": 3002.56827,
-     "roe": 0.17347,
-     "roa": 0.09069,
-     "market_cap": 190696642610630.0,
+     "pe": 6.26011,
+     "pb": 1.00745,
+     "ps": 0.7523,
+     "eps": 4054.15906,
+     "roe": 0.218,
+     "roa": 0.11586,
+     "market_cap": 225551529515810.0,
      "sale_growth_rate": -0.03856,
-     "net_profit_margin": 0.11137,
-     "ev_to_ebitda": 5.99713,
-     "total_liabilities_to_equity": 1.21828,
+     "net_profit_margin": 0.12385,
+     "ev_to_ebitda": 6.91474,
+     "total_liabilities_to_equity": 1.16095,
      "close_index": 408.96
     }
    },
@@ -212,76 +211,26 @@
    }
   },
   {
-   "icb_code": "1300",
-   "name": "Hóa chất",
-   "primary_exchange": "VNINDEX",
-   "metrics": {
-    "VNINDEX": {
-     "pe": 8.60881,
-     "pb": 1.2053,
-     "ps": 2.24159,
-     "eps": 2764.70705,
-     "roe": 0.15092,
-     "roa": 0.09817,
-     "market_cap": 164396216702230.0,
-     "sale_growth_rate": 0.07988,
-     "net_profit_margin": 0.23644,
-     "ev_to_ebitda": 9.96684,
-     "total_liabilities_to_equity": 0.44947,
-     "close_index": 136.62
-    }
-   },
-   "assessment": {
-    "title": "Hóa chất",
-    "text": "Thuế xuất khẩu phốt pho vàng sẽ tăng từ mức 5% hiện tại lên 10% từ 2026 và 15% từ 2027. Điều này làm giảm mức cạnh tranh của phốt pho vàng Việt Nam so với Kazakhstan, vốn không áp thuế xuất khẩu lên mặt hàng này. Những doanh nghiệp tự chủ được nguồn quặng giá thành thấp vẫn có thể duy trì tăng trưởng nhờ tăng sản lượng kinh doanh. Tuy nhiên gần đây nhà nước siết chặt việc cấp giấy phép khai thác quặng, làm giảm nguồn cung quặng và làm tăng giá thành sản xuất cho các công ty phốt pho vàng."
-   }
-  },
-  {
    "icb_code": "2700",
    "name": "Hàng & Dịch vụ Công nghiệp",
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 9.18812,
-     "pb": 1.28831,
-     "ps": 1.67203,
-     "eps": 3727.40719,
-     "roe": 0.20252,
-     "roa": 0.10348,
-     "market_cap": 164098237104420.0,
+     "pe": 10.13552,
+     "pb": 1.42115,
+     "ps": 1.66974,
+     "eps": 3722.3188,
+     "roe": 0.19549,
+     "roa": 0.10164,
+     "market_cap": 181018676277090.0,
      "sale_growth_rate": 1.5757,
-     "net_profit_margin": 0.17708,
-     "ev_to_ebitda": 9.0671,
-     "total_liabilities_to_equity": 1.0077,
+     "net_profit_margin": 0.17966,
+     "ev_to_ebitda": 9.52754,
+     "total_liabilities_to_equity": 1.02434,
      "close_index": 201.16
     }
    },
    "assessment": null
-  },
-  {
-   "icb_code": "0500",
-   "name": "Dầu khí",
-   "primary_exchange": "VNINDEX",
-   "metrics": {
-    "VNINDEX": {
-     "pe": 4.06553,
-     "pb": 0.97398,
-     "ps": 0.42672,
-     "eps": 4530.05651,
-     "roe": 0.2991,
-     "roa": 0.19082,
-     "market_cap": 141954458214700.0,
-     "sale_growth_rate": 0.09371,
-     "net_profit_margin": 0.10122,
-     "ev_to_ebitda": 4.90285,
-     "total_liabilities_to_equity": 0.94809,
-     "close_index": 77.17
-    }
-   },
-   "assessment": {
-    "title": "Dầu khí",
-    "text": "Hiện tại, ngành dầu khí đang hưởng lợi tích cực từ môi trường giá dầu tăng cao dẫn đến biên lợi nhuận của các doanh nghiệp mở rộng nhanh, đặc biệt là các doanh nghiệp trung nguồn và hạ nguồn. Bất ổn ở khu vực Trung Đông cũng làm gia tăng nhu cầu mở rộng trữ lượng và công suất khai thác dầu khí, tăng khối lượng công việc cho nhóm công ty thượng nguồn. Trong nước, các dự án dầu khí lớn vẫn đang hoặc sắp được triển khai như Lô B Ô Môn, Lạc Đà Vàng, Sư Tử Trắng Pha 2B, Nam Du - U Minh.... sẽ tạo nguồn công việc cho các doanh nghiệp dịch vụ dầu khí thượng nguồn."
-   }
   },
   {
    "icb_code": "2300",
@@ -289,17 +238,17 @@
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 7.98239,
-     "pb": 0.82668,
-     "ps": 4.01361,
-     "eps": 3491.69228,
-     "roe": 0.15073,
-     "roa": 0.06642,
-     "market_cap": 139478377602870.0,
+     "pe": 10.09992,
+     "pb": 1.04597,
+     "ps": 3.52088,
+     "eps": 3566.1177,
+     "roe": 0.15753,
+     "roa": 0.07012,
+     "market_cap": 176478694781090.0,
      "sale_growth_rate": 0.23365,
-     "net_profit_margin": 0.42806,
-     "ev_to_ebitda": 4.52218,
-     "total_liabilities_to_equity": 1.68226,
+     "net_profit_margin": 0.36804,
+     "ev_to_ebitda": 10.69499,
+     "total_liabilities_to_equity": 1.76711,
      "close_index": 135.13
     }
    },
@@ -309,22 +258,72 @@
    }
   },
   {
+   "icb_code": "1300",
+   "name": "Hóa chất",
+   "primary_exchange": "VNINDEX",
+   "metrics": {
+    "VNINDEX": {
+     "pe": 8.5171,
+     "pb": 1.19246,
+     "ps": 2.05562,
+     "eps": 2757.95536,
+     "roe": 0.15048,
+     "roa": 0.09705,
+     "market_cap": 162644942003480.0,
+     "sale_growth_rate": 0.07988,
+     "net_profit_margin": 0.22827,
+     "ev_to_ebitda": 9.44099,
+     "total_liabilities_to_equity": 0.49492,
+     "close_index": 136.62
+    }
+   },
+   "assessment": {
+    "title": "Hóa chất",
+    "text": "Thuế xuất khẩu phốt pho vàng sẽ tăng từ mức 5% hiện tại lên 10% từ 2026 và 15% từ 2027. Điều này làm giảm mức cạnh tranh của phốt pho vàng Việt Nam so với Kazakhstan, vốn không áp thuế xuất khẩu lên mặt hàng này. Những doanh nghiệp tự chủ được nguồn quặng giá thành thấp vẫn có thể duy trì tăng trưởng nhờ tăng sản lượng kinh doanh. Tuy nhiên gần đây nhà nước siết chặt việc cấp giấy phép khai thác quặng, làm giảm nguồn cung quặng và làm tăng giá thành sản xuất cho các công ty phốt pho vàng."
+   }
+  },
+  {
+   "icb_code": "0500",
+   "name": "Dầu khí",
+   "primary_exchange": "VNINDEX",
+   "metrics": {
+    "VNINDEX": {
+     "pe": 4.33913,
+     "pb": 1.03952,
+     "ps": 0.40293,
+     "eps": 4361.12176,
+     "roe": 0.27885,
+     "roa": 0.17383,
+     "market_cap": 151507513324510.0,
+     "sale_growth_rate": 0.09371,
+     "net_profit_margin": 0.0958,
+     "ev_to_ebitda": 4.85461,
+     "total_liabilities_to_equity": 1.03438,
+     "close_index": 77.17
+    }
+   },
+   "assessment": {
+    "title": "Dầu khí",
+    "text": "Hiện tại, ngành dầu khí đang hưởng lợi tích cực từ môi trường giá dầu tăng cao dẫn đến biên lợi nhuận của các doanh nghiệp mở rộng nhanh, đặc biệt là các doanh nghiệp trung nguồn và hạ nguồn. Bất ổn ở khu vực Trung Đông cũng làm gia tăng nhu cầu mở rộng trữ lượng và công suất khai thác dầu khí, tăng khối lượng công việc cho nhóm công ty thượng nguồn. Trong nước, các dự án dầu khí lớn vẫn đang hoặc sắp được triển khai như Lô B Ô Môn, Lạc Đà Vàng, Sư Tử Trắng Pha 2B, Nam Du - U Minh.... sẽ tạo nguồn công việc cho các doanh nghiệp dịch vụ dầu khí thượng nguồn."
+   }
+  },
+  {
    "icb_code": "9500",
    "name": "Công nghệ Thông tin",
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 8.90395,
-     "pb": 1.75907,
-     "ps": 1.37144,
-     "eps": 5007.94279,
-     "roe": 0.24139,
-     "roa": 0.12367,
-     "market_cap": 99442006467280.0,
+     "pe": 8.57891,
+     "pb": 1.69485,
+     "ps": 1.4534,
+     "eps": 4960.93208,
+     "roe": 0.23933,
+     "roa": 0.12223,
+     "market_cap": 95811799455030.0,
      "sale_growth_rate": 0.13984,
-     "net_profit_margin": 0.1638,
-     "ev_to_ebitda": 9.32912,
-     "total_liabilities_to_equity": 0.77979,
+     "net_profit_margin": 0.16182,
+     "ev_to_ebitda": 8.94588,
+     "total_liabilities_to_equity": 0.81338,
      "close_index": 291.23
     }
    },
@@ -339,17 +338,17 @@
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 6.7991,
-     "pb": 0.85278,
-     "ps": 0.82972,
-     "eps": 3973.68627,
-     "roe": 0.12984,
-     "roa": 0.01579,
-     "market_cap": 47208497514250.0,
+     "pe": 9.98275,
+     "pb": 1.25209,
+     "ps": 0.97739,
+     "eps": 4010.39652,
+     "roe": 0.13315,
+     "roa": 0.02121,
+     "market_cap": 69313620560200.0,
      "sale_growth_rate": -0.02447,
-     "net_profit_margin": 0.08134,
-     "ev_to_ebitda": -4.4142,
-     "total_liabilities_to_equity": 8.58703,
+     "net_profit_margin": 0.09745,
+     "ev_to_ebitda": -11.68774,
+     "total_liabilities_to_equity": 6.9024,
      "close_index": 81.33
     }
    },
@@ -364,17 +363,17 @@
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 10.94497,
-     "pb": 0.99604,
-     "ps": 1.57203,
-     "eps": 4072.61674,
-     "roe": 0.1598,
-     "roa": 0.11982,
-     "market_cap": 27945914189730.0,
+     "pe": 13.87402,
+     "pb": 1.2626,
+     "ps": 1.60103,
+     "eps": 3902.36241,
+     "roe": 0.15335,
+     "roa": 0.11395,
+     "market_cap": 35424680313540.0,
      "sale_growth_rate": 0.0057,
-     "net_profit_margin": 0.11993,
-     "ev_to_ebitda": 16.86829,
-     "total_liabilities_to_equity": 0.38889,
+     "net_profit_margin": 0.11382,
+     "ev_to_ebitda": 282.62819,
+     "total_liabilities_to_equity": 0.40652,
      "close_index": 314.3
     }
    },
@@ -389,17 +388,17 @@
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 4.86843,
-     "pb": 0.62814,
-     "ps": 0.52099,
-     "eps": 5017.8964,
-     "roe": 0.16691,
-     "roa": 0.09097,
-     "market_cap": 26582465148250.0,
+     "pe": 5.54849,
+     "pb": 0.71588,
+     "ps": 0.50335,
+     "eps": 4745.55466,
+     "roe": 0.16843,
+     "roa": 0.0873,
+     "market_cap": 30295660826560.0,
      "sale_growth_rate": 0.04749,
-     "net_profit_margin": 0.07093,
-     "ev_to_ebitda": 5.77891,
-     "total_liabilities_to_equity": 0.83244,
+     "net_profit_margin": 0.06753,
+     "ev_to_ebitda": 6.06133,
+     "total_liabilities_to_equity": 1.01353,
      "close_index": 73.05
     }
    },
@@ -411,17 +410,17 @@
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 7.91634,
-     "pb": 0.42329,
-     "ps": 0.416,
-     "eps": 6352.92148,
-     "roe": 0.17348,
-     "roa": 0.02947,
-     "market_cap": 13049187841730.0,
+     "pe": 16.04362,
+     "pb": 0.85786,
+     "ps": 0.33408,
+     "eps": 3157.0987,
+     "roe": 0.09446,
+     "roa": 0.01646,
+     "market_cap": 26446087510350.0,
      "sale_growth_rate": 0.55793,
-     "net_profit_margin": 0.03729,
-     "ev_to_ebitda": 47.19239,
-     "total_liabilities_to_equity": 2.72709,
+     "net_profit_margin": 0.02253,
+     "ev_to_ebitda": 31.72604,
+     "total_liabilities_to_equity": 2.42843,
      "close_index": 540.88
     }
    },
@@ -436,17 +435,17 @@
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 6.87405,
-     "pb": 0.77424,
-     "ps": 0.85932,
-     "eps": 1432.14716,
-     "roe": 0.28389,
-     "roa": 0.12575,
-     "market_cap": 4567271236510.0,
+     "pe": 8.40275,
+     "pb": 0.94657,
+     "ps": 0.87226,
+     "eps": 1829.35485,
+     "roe": 0.24601,
+     "roa": 0.11212,
+     "market_cap": 5582970124860.0,
      "sale_growth_rate": 0.32744,
-     "net_profit_margin": 0.08654,
-     "ev_to_ebitda": 6.53788,
-     "total_liabilities_to_equity": 0.93228,
+     "net_profit_margin": 0.07947,
+     "ev_to_ebitda": 4.82353,
+     "total_liabilities_to_equity": 0.93997,
      "close_index": 3.99
     }
    },
@@ -458,32 +457,18 @@
    "primary_exchange": "VNINDEX",
    "metrics": {
     "VNINDEX": {
-     "pe": 0.0,
-     "pb": 0.0,
-     "ps": 0.0,
-     "eps": 0.0,
-     "roe": 0.0,
-     "roa": 0.0,
-     "market_cap": 0.0,
+     "pe": 7.43077,
+     "pb": 1.51356,
+     "ps": 0.51073,
+     "eps": 3566.24986,
+     "roe": 0.20772,
+     "roa": 0.13061,
+     "market_cap": 103350000000.0,
      "sale_growth_rate": 0.04817,
-     "net_profit_margin": 0.0,
-     "ev_to_ebitda": 0.0,
-     "total_liabilities_to_equity": 0.0,
+     "net_profit_margin": 0.06873,
+     "ev_to_ebitda": 5.06908,
+     "total_liabilities_to_equity": 0.82288,
      "close_index": 0.0
-    },
-    "HOHAUP": {
-     "pe": 14.62817,
-     "pb": 4.01035,
-     "ps": 3.30679,
-     "eps": 3876.42944,
-     "roe": 0.28343,
-     "roa": 0.12803,
-     "market_cap": 226291030175242.0,
-     "sale_growth_rate": -0.07495,
-     "net_profit_margin": 0.24744,
-     "ev_to_ebitda": 9.04173,
-     "total_liabilities_to_equity": 1.29256,
-     "close_index": 736.85
     }
    },
    "assessment": {
